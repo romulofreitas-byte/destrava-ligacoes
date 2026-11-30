@@ -12,19 +12,18 @@ import {
   WORKSHOP_MODULE_2_INFO,
   WORKSHOP_DURATION,
   WORKSHOP_SALES,
-  WORKSHOP_PRICING,
   WORKSHOP_CLOSED_COPY,
   WORKSHOP_LAST_CALL,
   WORKSHOP_CHECKOUT_SECTION_ID,
-  WORKSHOP_PROMO,
 } from '@/lib/constants';
 import { scrollToCheckoutCard } from '@/lib/scrollToSection';
-import { useWorkshopSalesOpen } from '@/lib/useWorkshopSalesOpen';
+import { useWorkshopSale } from '@/lib/useWorkshopSalesOpen';
 import { BlackFridayPill } from '@/components/ui/BlackFridayPill';
 
 export const HeroSectionWorkshop: React.FC = () => {
   const hasTrackedView = useRef(false);
-  const salesOpen = useWorkshopSalesOpen();
+  const sale = useWorkshopSale();
+  const salesOpen = sale.open;
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -48,7 +47,7 @@ export const HeroSectionWorkshop: React.FC = () => {
   const ctaHref = `#${WORKSHOP_CHECKOUT_SECTION_ID}`;
   const ctaLabel = salesOpen
     ? WORKSHOP_SALES.showSpotsProgress
-      ? `Garantir vaga por ${WORKSHOP_PRICING.current}`
+      ? `Garantir vaga por ${sale.label}`
       : WORKSHOP_LAST_CALL.heroCta
     : WORKSHOP_CLOSED_COPY.heroCta;
   const ctaClassName =
@@ -62,10 +61,10 @@ export const HeroSectionWorkshop: React.FC = () => {
   const priceBlock = (
     <div className="inline-flex items-baseline gap-2.5 sm:gap-3">
       <span className="text-gray-500 line-through text-sm sm:text-base font-semibold tabular-nums">
-        {WORKSHOP_PRICING.anchor}
+        {sale.anchor}
       </span>
       <span className="text-yellow-400 font-black text-2xl sm:text-3xl tabular-nums leading-none">
-        {WORKSHOP_PRICING.current}
+        {sale.label}
       </span>
     </div>
   );
@@ -89,8 +88,8 @@ export const HeroSectionWorkshop: React.FC = () => {
             }`}
           >
             <BlackFridayPill />
-            {WORKSHOP_PROMO.deadlineLabel ? (
-              <p className="text-gray-400 text-[10px] sm:text-xs">{WORKSHOP_PROMO.deadlineLabel}</p>
+            {sale.deadlineLabel ? (
+              <p className="text-gray-400 text-[10px] sm:text-xs">{sale.deadlineLabel}</p>
             ) : null}
           </div>
         ) : null}
@@ -107,7 +106,7 @@ export const HeroSectionWorkshop: React.FC = () => {
             align === 'center' ? 'text-center' : 'text-center sm:text-left'
           }`}
         >
-          Inclui 60 dias na Plataforma + gravação dos módulos
+          Inclui a gravação dos módulos e 30 dias de GRID
         </p>
       </div>
 
@@ -116,8 +115,8 @@ export const HeroSectionWorkshop: React.FC = () => {
           align === 'center' ? 'justify-center' : 'justify-center sm:justify-start'
         }`}
       >
-        {salesOpen && WORKSHOP_PROMO.endsAt ? (
-          <WorkshopCountdown inlineBoxes targetIso={WORKSHOP_PROMO.endsAt} expiredLabel="Promoção encerrada" />
+        {salesOpen && sale.endsAt ? (
+          <WorkshopCountdown inlineBoxes targetIso={sale.endsAt} expiredLabel="Promoção encerrada" />
         ) : null}
       </div>
     </div>

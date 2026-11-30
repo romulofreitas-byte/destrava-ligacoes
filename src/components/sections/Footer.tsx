@@ -24,7 +24,7 @@ export const Footer: React.FC = () => {
               </div>
               <p className="text-gray-300">
                 Treinamento prático de cold call em 2 módulos — Anatomia da Ligação, ligações ao vivo e
-                60 dias na Plataforma Mundo Pódium.
+                gravação dos encontros e 30 dias de GRID.
               </p>
               <p className="text-gray-400 text-sm mt-2">
                 Um produto da{' '}

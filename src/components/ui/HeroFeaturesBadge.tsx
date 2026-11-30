@@ -12,7 +12,7 @@ export const HeroFeaturesBadge: React.FC<{ className?: string }> = ({ className 
         {WORKSHOP_DURATION.badgeLine}
       </span>
       <span className="text-yellow-400 font-semibold text-[10px] sm:text-xs tracking-wide text-center leading-snug">
-        Ferramentas Exclusivas • Gravação na plataforma
+        Gravação dos módulos • 30 dias de GRID
       </span>
     </div>
   );

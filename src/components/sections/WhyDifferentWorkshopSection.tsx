@@ -15,7 +15,7 @@ export const WhyDifferentWorkshopSection: React.FC = () => {
     {
       icon: Zap,
       title: 'Dois encontros',
-      description: 'Anatomia na terça, 5 ligações na quarta e sala ao vivo na quinta.',
+      description: 'Quarta e quinta, 19h às 22h30, ao vivo.',
     },
     {
       icon: Shield,
@@ -25,7 +25,7 @@ export const WhyDifferentWorkshopSection: React.FC = () => {
     {
       icon: Sparkles,
       title: 'Entrega completa',
-      description: '2 módulos, prática ao vivo e 60 dias na Mundo Pódium.',
+      description: '2 módulos, gravação e 30 dias de GRID.',
     },
   ];
 

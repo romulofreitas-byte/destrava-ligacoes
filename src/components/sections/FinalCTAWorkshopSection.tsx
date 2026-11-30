@@ -11,10 +11,9 @@ import {
   WORKSHOP_LAST_CALL,
   WORKSHOP_CHECKOUT_SECTION_ID,
   WORKSHOP_OFFER,
-  WORKSHOP_PROMO,
 } from '@/lib/constants';
 import { WorkshopCountdown } from '@/components/ui/WorkshopCountdown';
-import { useWorkshopSalesOpen } from '@/lib/useWorkshopSalesOpen';
+import { useWorkshopSale } from '@/lib/useWorkshopSalesOpen';
 import { BlackFridayPill } from '@/components/ui/BlackFridayPill';
 
 type OfferTier = typeof WORKSHOP_OFFER.entender | typeof WORKSHOP_OFFER.destravar;
@@ -50,7 +49,8 @@ export const FinalCTAWorkshopSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const hasTrackedView = useRef(false);
   const { setCtaButtonClicked } = useModalContext();
-  const salesOpen = useWorkshopSalesOpen();
+  const sale = useWorkshopSale();
+  const salesOpen = sale.open;
   const { destravar } = WORKSHOP_OFFER;
 
   useEffect(() => {
@@ -74,7 +74,7 @@ export const FinalCTAWorkshopSection: React.FC = () => {
   const handleTierClick = (tier: OfferTier) => {
     if (salesOpen) {
       markCheckoutTier(tier.id);
-      trackInitiateCheckout(tier.amountBRL, 'BRL', {
+      trackInitiateCheckout(sale.amountBRL, 'BRL', {
         contentId: tier.contentId,
         contentName: tier.contentName,
       });
@@ -107,7 +107,7 @@ export const FinalCTAWorkshopSection: React.FC = () => {
 
     return (
       <a
-        href={tier.checkoutUrl}
+        href={sale.checkoutUrl}
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => handleTierClick(tier)}
@@ -146,13 +146,13 @@ export const FinalCTAWorkshopSection: React.FC = () => {
               {WORKSHOP_OFFER.sectionTitle}
             </h2>
             <p className="text-gray-300 text-sm sm:text-base mb-6">{WORKSHOP_OFFER.sectionSubtitle}</p>
-            {salesOpen && WORKSHOP_PROMO.endsAt ? (
+            {salesOpen && sale.endsAt ? (
               <div className="flex justify-center">
                 <WorkshopCountdown
                   withDate
-                  targetIso={WORKSHOP_PROMO.endsAt}
-                  caption="Esse preço acaba em"
-                  expiredLabel="Promoção encerrada"
+                  targetIso={sale.endsAt}
+                  caption={sale.countdownCaption}
+                  expiredLabel="Inscrições encerradas"
                 />
               </div>
             ) : null}
@@ -163,8 +163,8 @@ export const FinalCTAWorkshopSection: React.FC = () => {
               {salesOpen ? (
                 <div className="mb-4 flex flex-col items-start gap-2">
                   <BlackFridayPill />
-                  {WORKSHOP_PROMO.deadlineLabel ? (
-                    <p className="text-gray-400 text-xs">{WORKSHOP_PROMO.deadlineLabel}</p>
+                  {sale.deadlineLabel ? (
+                    <p className="text-gray-400 text-xs">{sale.deadlineLabel}</p>
                   ) : null}
                 </div>
               ) : null}
@@ -172,15 +172,15 @@ export const FinalCTAWorkshopSection: React.FC = () => {
               <p className="text-gray-300 text-sm mb-4">{destravar.support}</p>
               <div className="mb-5">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="text-gray-500 line-through text-lg font-semibold">{destravar.anchor}</span>
-                  <span className="text-yellow-400 font-black text-3xl">{destravar.priceLabel}</span>
+                  <span className="text-gray-500 line-through text-lg font-semibold">{sale.anchor}</span>
+                  <span className="text-yellow-400 font-black text-3xl">{sale.label}</span>
                 </div>
-                <p className="text-green-400 text-xs font-semibold mt-1">{destravar.savingsLabel}</p>
+                <p className="text-green-400 text-xs font-semibold mt-1">{sale.savingsLabel}</p>
               </div>
               <FeatureList items={destravar.includes} included />
               <div className="mt-4 mb-5 flex items-center gap-2 p-3 bg-gray-700/40 border border-gray-500/40 rounded-xl">
                 <Video className="w-5 h-5 text-gray-300 flex-shrink-0" />
-                <span className="text-gray-300 font-semibold text-sm">Gravação na plataforma</span>
+                <span className="text-gray-300 font-semibold text-sm">Gravação dos encontros</span>
               </div>
               {renderCta(destravar, true)}
               <div className="mt-6 text-left rounded-2xl border border-gray-600/50 bg-gray-900/40 p-5">
@@ -209,7 +209,8 @@ export const FinalCTAWorkshopSection: React.FC = () => {
               <p className="mt-4 text-gray-300 text-sm leading-relaxed">
                 Você sai com a <span className="text-yellow-400 font-semibold">Anatomia da Ligação</span>,{' '}
                 <span className="text-yellow-400 font-semibold">primeiras ligações feitas</span> e{' '}
-                <span className="text-yellow-400 font-semibold">60 dias na Plataforma</span>. Nesta edição, quem entra leva também{' '}
+                <span className="text-yellow-400 font-semibold">gravação dos encontros</span> e{' '}
+                <span className="text-yellow-400 font-semibold">30 dias de GRID</span>. Nesta edição, quem entra leva também{' '}
                 <a href="#grid-bonus" className="text-yellow-400 font-semibold hover:text-yellow-300 underline underline-offset-2">
                   acesso de fundador ao GRID
                 </a>

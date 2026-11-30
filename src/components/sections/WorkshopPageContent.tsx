@@ -7,7 +7,6 @@ import { WorkshopModulesSection } from '@/components/sections/WorkshopModulesSec
 import { WorkshopTestimonialBanner } from '@/components/sections/WorkshopTestimonialBanner';
 import { EventDetailsSection } from '@/components/sections/EventDetailsSection';
 import { WhoIsItForWorkshopSection } from '@/components/sections/WhoIsItForWorkshopSection';
-import { PlataformaMundoPodiumSection } from '@/components/sections/PlataformaMundoPodiumSection';
 import { GridBonusSection } from '@/components/sections/GridBonusSection';
 import { WhyYouStuckSection } from '@/components/sections/WhyYouStuckSection';
 import { TestimonialsVideoSection } from '@/components/sections/TestimonialsVideoSection';
@@ -38,7 +37,6 @@ export const WorkshopPageContent: React.FC = () => {
         <EventDetailsSection />
         <WhoIsItForWorkshopSection />
         <WhyYouStuckSection />
-        <PlataformaMundoPodiumSection />
         <GridBonusSection />
         <TestimonialsVideoSection />
         <WorkshopFullTestimonialsSection />

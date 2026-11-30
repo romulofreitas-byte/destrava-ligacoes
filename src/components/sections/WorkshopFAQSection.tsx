@@ -16,12 +16,12 @@ export const WorkshopFAQSection: React.FC = () => {
     {
       question: 'O workshop e a Sala de Ligação ficam gravados?',
       answer:
-        'Sim. Ficam gravados na Mundo Pódium durante o período de acesso incluso (60 dias).',
+        'Sim. Os dois encontros ficam gravados. O ingresso não inclui acesso à plataforma.',
     },
     {
       question: 'E se eu não puder participar no horário ao vivo?',
       answer:
-        'Horário de Brasília. As gravações ficam disponíveis na plataforma pelos 60 dias inclusos.',
+        'Horário de Brasília, 19h às 22h30. A gravação fica disponível depois do ao vivo.',
     },
     {
       question: 'Preciso ter experiência em vendas?',
@@ -36,11 +36,11 @@ export const WorkshopFAQSection: React.FC = () => {
     {
       question: 'Vou realmente fazer ligações durante o workshop?',
       answer:
-        'Sim. Na terça você monta a Anatomia da Ligação. Na quarta faz 5 ligações reais com a sua lista. Na quinta pratica ao vivo, com feedback na hora.',
+        'Na quinta tem simulação e feedback ao vivo. As ligações reais você faz depois, no seu horário.',
     },
     {
       question: `Por que custa ${WORKSHOP_PRICING.current}?`,
-      answer: `Porque é prática de verdade: ${WORKSHOP_DURATION.detailLine}, ligações reais, Anatomia da Ligação, 60 dias na Mundo Pódium e o GRID.`,
+      answer: `Porque é prática de verdade: ${WORKSHOP_DURATION.detailLine}, Anatomia da Ligação, gravação dos encontros e 30 dias de GRID.`,
     },
     {
       question: 'Há garantia?',
@@ -48,7 +48,7 @@ export const WorkshopFAQSection: React.FC = () => {
         'Sim — condicionada à execução. Os termos estão no vídeo da seção Garantia desta página.',
     },
     {
-      question: 'Como funciona o acesso à plataforma?',
+      question: 'O ingresso inclui a plataforma Mundo Pódium?',
       answer: WORKSHOP_PLATFORM_RULES.faqHowPlatformWorks,
     },
     ...WORKSHOP_GRID_BONUS.faq,

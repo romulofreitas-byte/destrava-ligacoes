@@ -1,13 +1,13 @@
 const DIAS = [
   {
     quando: 'Quarta, 02/12',
-    hora: '19h às 22h',
+    hora: '19h às 22h30',
     titulo: 'Módulo 1',
-    detalhe: 'Ao vivo. A estrutura da ligação e o argumento. Confirma em Eventos futuros, na plataforma.',
+    detalhe: 'Ao vivo. A estrutura da ligação e o argumento.',
   },
   {
     quando: 'Quinta, 03/12',
-    hora: '19h às 22h',
+    hora: '19h às 22h30',
     titulo: 'Módulo 2',
     detalhe: 'Ao vivo, de simulações. Confirma no mesmo lugar do primeiro módulo.',
   },
@@ -21,18 +21,17 @@ export function CorretoresObrigadoAgenda() {
         <ol className="mt-4 grid gap-3">
           <li className="rounded-2xl border border-gray-700/50 bg-gray-800/40 p-5">
             <p className="text-yellow-400 text-xs font-black tracking-[0.14em]">01 · E-MAIL</p>
-            <p className="mt-2 text-white font-bold text-lg">O acesso chega no Circle</p>
+            <p className="mt-2 text-white font-bold text-lg">O link chega no e-mail</p>
             <p className="mt-2 text-gray-300 text-sm sm:text-base leading-relaxed">
-              A compra está confirmada. Você entra na plataforma do Mundo Pódium. O e-mail de acesso
-              sai da própria plataforma, no Circle. É esse e-mail que abre a sua conta.
+              A compra está confirmada. O link dos dois encontros e a gravação chegam por e-mail.
+              O GRID fica liberado por 30 dias.
             </p>
           </li>
           <li className="rounded-2xl border border-gray-700/50 bg-gray-800/40 p-5">
-            <p className="text-yellow-400 text-xs font-black tracking-[0.14em]">02 · PLATAFORMA</p>
+            <p className="text-yellow-400 text-xs font-black tracking-[0.14em]">02 · AGENDA</p>
             <p className="mt-2 text-white font-bold text-lg">Confirma os dois encontros</p>
             <p className="mt-2 text-gray-300 text-sm sm:text-base leading-relaxed">
-              Dentro da plataforma, olhe à direita. O menu se chama Eventos futuros. Lá estão a
-              quarta, 02/12, e a quinta, 03/12, das 19h às 22h. Confirma a participação nos dois.
+              Quarta, 02/12, e quinta, 03/12, das 19h às 22h30. Os dois links vêm no mesmo e-mail.
             </p>
           </li>
         </ol>

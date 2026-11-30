@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Calendar, Clock, Video, MapPin, Monitor } from 'lucide-react';
-import { WORKSHOP_INFO, WORKSHOP_MODULE_2_INFO, WORKSHOP_DURATION, WORKSHOP_PRACTICE_DAY } from '@/lib/constants';
+import { WORKSHOP_INFO, WORKSHOP_MODULE_2_INFO, WORKSHOP_DURATION } from '@/lib/constants';
 
 export const EventDetailsSection: React.FC = () => {
   return (
@@ -42,9 +42,6 @@ export const EventDetailsSection: React.FC = () => {
                       Módulo 1: {WORKSHOP_INFO.dateDisplayLong} ({WORKSHOP_INFO.dateDisplayShort})
                     </p>
                     <p className="text-gray-300 text-sm mt-1">
-                      Tarefa: {WORKSHOP_PRACTICE_DAY.dateDisplayLong} ({WORKSHOP_PRACTICE_DAY.dateDisplayShort})
-                    </p>
-                    <p className="text-gray-300 text-sm mt-1">
                       Módulo 2: {WORKSHOP_MODULE_2_INFO.dateDisplayLong} ({WORKSHOP_MODULE_2_INFO.dateDisplayShort})
                     </p>
                   </div>
@@ -82,20 +79,17 @@ export const EventDetailsSection: React.FC = () => {
                     <p className="text-gray-300 text-sm">
                       Módulo 1 e módulo 2: {WORKSHOP_INFO.time}
                     </p>
-                    <p className="text-gray-300 text-sm mt-1">
-                      Quarta, {WORKSHOP_PRACTICE_DAY.dateDisplayShort}: horário comercial
-                    </p>
                   </div>
                 </div>
 
-                {/* Plataforma */}
+                {/* Gravação */}
                 <div className="flex items-start space-x-4 p-4 bg-gray-800/30 rounded-2xl border border-green-400/50 hover:border-green-400/70 transition-all duration-300 md:col-span-2">
                   <div className="w-12 h-12 bg-green-400/10 border border-green-400/30 rounded-xl flex items-center justify-center flex-shrink-0">
                     <Monitor className="w-6 h-6 text-green-400" />
                   </div>
                   <div>
-                    <h3 className="text-white font-bold text-lg mb-1">Plataforma</h3>
-                    <p className="text-gray-300 text-sm">Mundo Pódium no Circle</p>
+                    <h3 className="text-white font-bold text-lg mb-1">Gravação</h3>
+                    <p className="text-gray-300 text-sm">Os dois encontros ficam gravados</p>
                   </div>
                 </div>
               </div>

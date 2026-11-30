@@ -19,7 +19,6 @@ import {
 import { ProtectedImage } from '@/components/ui/ProtectedImage';
 import { HeroProofVideoSlot } from '@/components/ui/HeroProofVideoSlot';
 import { AboutRomuloWorkshopSection } from '@/components/sections/AboutRomuloWorkshopSection';
-import { PlataformaMundoPodiumSection } from '@/components/sections/PlataformaMundoPodiumSection';
 import { TestimonialsVideoSection } from '@/components/sections/TestimonialsVideoSection';
 import { WorkshopFullTestimonialsSection } from '@/components/sections/WorkshopFullTestimonialsSection';
 import { WorkshopTestimonialBanner } from '@/components/sections/WorkshopTestimonialBanner';
@@ -66,7 +65,9 @@ function diaDoModulo(diaISO: string): string {
 const ITENS_INCLUSOS = [
   'Dois módulos ao vivo',
   wdl.inclui.gravacao ? 'Gravação dos módulos' : '',
-  `Acesso à Plataforma Mundo Pódium por ${wdl.inclui.plataformaDias} dias`,
+  wdl.inclui.plataformaDias > 0
+    ? `Acesso à Plataforma Mundo Pódium por ${wdl.inclui.plataformaDias} dias`
+    : '',
   `Acesso ao GRID por ${wdl.inclui.gridDias} dias. Lista e qualificação de leads para ligar.`,
 ].filter(Boolean);
 
@@ -75,9 +76,8 @@ const LEVA_ICONES: LucideIcon[] = [PhoneCall, CalendarDays, MessageCircle, Rotat
 const FAIXA_AMARELA: { icon: LucideIcon; texto: string }[] = [
   { icon: Video, texto: '2 módulos ao vivo' },
   { icon: Phone, texto: 'Simulações na quinta' },
-  { icon: MonitorPlay, texto: 'Gravação na plataforma' },
+  { icon: MonitorPlay, texto: 'Gravação dos módulos' },
   { icon: Users, texto: 'Saúde, imóveis, seguros e consórcio' },
-  { icon: CalendarDays, texto: `${wdl.inclui.plataformaDias} dias na plataforma` },
   { icon: PhoneCall, texto: `GRID por ${wdl.inclui.gridDias} dias` },
 ];
 
@@ -365,7 +365,7 @@ export function CorretoresPage({
                   Faça suas ligações
                 </li>
                 <li className="rounded-xl border border-white/10 bg-[#142F5C] px-2 py-2 text-center text-[11px] font-semibold leading-tight text-white">
-                  Gravação na plataforma
+                  Gravação dos módulos
                 </li>
               </ul>
             </div>
@@ -479,8 +479,6 @@ export function CorretoresPage({
       <CorretoresPrograma />
       <TestimonialsVideoSection />
       <WorkshopFullTestimonialsSection />
-      <PlataformaMundoPodiumSection mostrarLinkCasa={false} />
-
       <AboutRomuloWorkshopSection />
       <WorkshopTestimonialBanner showEditionLine={false} />
 

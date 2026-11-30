@@ -3,7 +3,7 @@
 export const CORRETORES_OG = {
   title: 'Workshop Destrava Ligações · Corretores',
   description:
-    'Quarta 02/12 e quinta 03/12, 19h às 22h, ao vivo, com gravação. Para corretores de plano de saúde, imóveis, seguros e consórcio.',
+    'Quarta 02/12 e quinta 03/12, 19h às 22h30, ao vivo, com gravação. Para corretores de plano de saúde, imóveis, seguros e consórcio.',
   image: '/og/workshop-corretores.png',
   imageAlt: 'Workshop ao vivo para corretores. Aprenda a ligar para quem não te conhece.',
 };
@@ -135,7 +135,7 @@ export const CORRETORES_OFERTA_ITENS: { texto: string; destaque?: boolean }[] = 
 export const CORRETORES_FAQ = [
   {
     pergunta: 'Tem gravação?',
-    resposta: 'Sim, dos dois módulos. Fica na plataforma.',
+    resposta: 'Sim. Os dois módulos ficam gravados. O ingresso não inclui acesso à plataforma.',
   },
   {
     pergunta: 'Vou ligar para clientes durante o workshop?',
@@ -152,7 +152,7 @@ export const CORRETORES_FAQ = [
   },
   {
     pergunta: 'Até quando posso entrar?',
-    resposta: 'Até quarta, 02/12, às 18h30.',
+    resposta: 'Até quarta, 02/12, às 13h.',
   },
   {
     pergunta: 'Como pago?',

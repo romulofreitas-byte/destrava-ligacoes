@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Target, Phone, Zap, Clock, CheckCircle2, ChevronDown } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { WORKSHOP_DURATION, WORKSHOP_INFO, WORKSHOP_MODULE_2_INFO, WORKSHOP_PRACTICE_DAY } from '@/lib/constants';
+import { WORKSHOP_DURATION, WORKSHOP_INFO, WORKSHOP_MODULE_2_INFO } from '@/lib/constants';
 
 type StudyCard = {
   title: string;
@@ -57,7 +57,6 @@ const MODULES: WorkshopModule[] = [
       'Abertura e as dores da turma',
       'Mentalidade: meta, ansiedade e a regra dos 5 minutos',
       'Treino da abertura',
-      'Tarefa de quarta: 5 ligações reais com a sua lista',
     ],
     study: {
       heading: 'Estudo de mercado',
@@ -189,7 +188,7 @@ export const WorkshopModulesSection: React.FC = () => {
           </h2>
 
           <p className="text-xs sm:text-sm text-gray-300 font-light leading-relaxed max-w-2xl mx-auto">
-            Terça ao vivo, quarta na sua lista, quinta na sala. Os dois encontros começam às 13h
+            Quarta e quinta ao vivo. Os dois encontros começam às 19h
             ({WORKSHOP_DURATION.detailLine}).
           </p>
         </div>
@@ -298,15 +297,6 @@ export const WorkshopModulesSection: React.FC = () => {
                   </div>
                 </div>
               </div>
-              {index === 0 ? (
-                <div className="rounded-2xl border border-gray-600/70 bg-gray-800/30 px-5 py-4 sm:px-6">
-                  <p className="text-yellow-400 text-xs font-semibold uppercase tracking-wide mb-1">
-                    Entre os encontros
-                  </p>
-                  <p className="text-white font-bold text-base mb-1">{WORKSHOP_PRACTICE_DAY.scheduleLine}</p>
-                  <p className="text-gray-300 text-sm leading-relaxed">{WORKSHOP_PRACTICE_DAY.summary}</p>
-                </div>
-              ) : null}
               </div>
             );
           })}

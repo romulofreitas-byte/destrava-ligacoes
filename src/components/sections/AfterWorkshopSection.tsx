@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { CheckCircle2, Rocket, Calendar, Gift, Flag } from 'lucide-react';
-import { WORKSHOP_PLATFORM_RULES, WORKSHOP_GRID_BONUS } from '@/lib/constants';
+import { WORKSHOP_GRID_BONUS } from '@/lib/constants';
 
 export const AfterWorkshopSection: React.FC = () => {
   const [hoveredItem, setHoveredItem] = useState<number | null>(null);
@@ -105,16 +105,10 @@ export const AfterWorkshopSection: React.FC = () => {
                 </div>
                 <div className="text-left">
                   <h3 className="text-white font-bold text-sm sm:text-base mb-0.5">
-                    Bônus 1 · Plataforma + gravação
+                    Bônus 1 · Gravação
                   </h3>
                   <p className="text-gray-300 text-xs sm:text-sm">
-                    {WORKSHOP_PLATFORM_RULES.includedAccessEndsDetail}.{' '}
-                    <a
-                      href="#plataforma-mundo-podium"
-                      className="text-yellow-400 hover:text-yellow-300 underline underline-offset-2"
-                    >
-                      Ver Mundo Pódium
-                    </a>
+                    Os dois encontros ficam gravados.
                   </p>
                 </div>
               </div>

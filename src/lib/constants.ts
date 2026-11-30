@@ -16,11 +16,8 @@ export function getGoogleMeetInfo(): GoogleMeetInfo {
 }
 
 export const PLATAFORMA_CASA_URL = 'https://casa.mundopodium.com.br/';
-/**
- * Checkout de R$ 897. Vazio até existir o link novo.
- * O link de R$ 497 não pode voltar ao botão.
- */
-export const WORKSHOP_CHECKOUT_URL = '';
+/** Checkout da fase vigente. O botão deve ler resolveWorkshopSale().checkoutUrl. */
+export const WORKSHOP_CHECKOUT_URL = 'https://www.asaas.com/000/c/6hgu3uxlj0t5i5de';
 /** Âncora do card de compra no fim da landing */
 export const WORKSHOP_CHECKOUT_SECTION_ID = 'inscricao';
 /** Domínio público do workshop — precisa ser o mesmo cadastrado no Asaas */
@@ -34,20 +31,75 @@ export const WORKSHOP_SUCCESS_PATH = '/workshop-destrava-ligacoes/obrigado';
 export const WORKSHOP_SUCCESS_URL = `${WORKSHOP_PUBLIC_SITE_URL}${WORKSHOP_SUCCESS_PATH}?status=PAID&source=asaas`;
 /** Retorno do checkout Anatomia. Colar no link Asaas desse degrau, com autoRedirect. */
 export const WORKSHOP_ENTENDER_SUCCESS_URL = `${WORKSHOP_PUBLIC_SITE_URL}${WORKSHOP_SUCCESS_PATH}?status=PAID&source=asaas&tier=entender`;
-/**
- * Vendas fechadas até existir o checkout de R$ 897.
- * endsAt no passado mantém o botão em "Vagas encerradas".
- */
-export const WORKSHOP_PROMO = {
-  endsAt: '2026-11-24T23:59:59-03:00' as string | null,
-  badge: '17ª edição',
-  deadlineLabel: '',
+/** R$ 697 até 30/11 23h59. Depois, R$ 897 até 02/12 13h. */
+export const WORKSHOP_SALE_PHASES = {
+  promoEndsAt: '2026-11-30T23:59:59-03:00',
+  salesEndsAt: '2026-12-02T13:00:00-03:00',
+  anchor: 'R$ 1.497,00',
+  promo: {
+    label: 'R$ 697,00',
+    amountBRL: 697,
+    amountCents: 69700,
+    checkoutUrl: 'https://www.asaas.com/000/c/6hgu3uxlj0t5i5de',
+    savingsLabel: 'Economia de R$ 800',
+    badge: 'Última edição de 2026',
+    deadlineLabel: 'até hoje, 30/11, 23h59',
+    countdownCaption: 'Esse preço acaba em',
+  },
+  regular: {
+    label: 'R$ 897,00',
+    amountBRL: 897,
+    amountCents: 89700,
+    checkoutUrl: 'https://www.asaas.com/000/c/naohn656sa5ymlpk',
+    savingsLabel: 'Economia de R$ 600',
+    badge: 'Última edição de 2026',
+    deadlineLabel: 'até quarta, 02/12, 13h',
+    countdownCaption: 'As inscrições fecham em',
+  },
 } as const;
 
-export function isWorkshopSalesOpen(now = Date.now()): boolean {
-  if (!WORKSHOP_PROMO.endsAt) return true;
-  return now <= new Date(WORKSHOP_PROMO.endsAt).getTime();
+export type WorkshopSale = {
+  open: boolean;
+  phase: 'promo' | 'regular' | 'closed';
+  label: string;
+  amountBRL: number;
+  amountCents: number;
+  checkoutUrl: string;
+  anchor: string;
+  savingsLabel: string;
+  badge: string;
+  deadlineLabel: string;
+  countdownCaption: string;
+  endsAt: string | null;
+};
+
+export function resolveWorkshopSale(now = Date.now()): WorkshopSale {
+  const { promo, regular, anchor, promoEndsAt, salesEndsAt } = WORKSHOP_SALE_PHASES;
+  if (now <= new Date(promoEndsAt).getTime()) {
+    return { open: true, phase: 'promo', anchor, endsAt: promoEndsAt, ...promo };
+  }
+  if (now <= new Date(salesEndsAt).getTime()) {
+    return { open: true, phase: 'regular', anchor, endsAt: salesEndsAt, ...regular };
+  }
+  return { open: false, phase: 'closed', anchor, endsAt: null, ...regular };
 }
+
+export function isWorkshopSalesOpen(now = Date.now()): boolean {
+  return resolveWorkshopSale(now).open;
+}
+
+/** Selo e prazo da fase vigente. O relógio do hero lê resolveWorkshopSale. */
+export const WORKSHOP_PROMO = {
+  get endsAt() {
+    return resolveWorkshopSale().endsAt;
+  },
+  get badge() {
+    return resolveWorkshopSale().badge;
+  },
+  get deadlineLabel() {
+    return resolveWorkshopSale().deadlineLabel;
+  },
+};
 
 export const WORKSHOP_SALES = {
   isOpen: true,
@@ -70,14 +122,24 @@ export const WORKSHOP_SALES = {
 
 /** Preço de venda + ancoragem (hero e CTA final devem usar a mesma fonte) */
 export const WORKSHOP_PRICING = {
-  current: 'R$ 897,00',
+  get current() {
+    return resolveWorkshopSale().label;
+  },
   /** Valor numérico em reais (APIs de pagamento — nunca confiar no client) */
-  amountBRL: 897,
-  amountCents: 89700,
+  get amountBRL() {
+    return resolveWorkshopSale().amountBRL;
+  },
+  get amountCents() {
+    return resolveWorkshopSale().amountCents;
+  },
   /** Preço “de” riscado — ancoragem visual */
-  anchor: 'R$ 1.497,00',
-  savingsLabel: 'Economia de R$ 600',
-} as const;
+  get anchor() {
+    return resolveWorkshopSale().anchor;
+  },
+  get savingsLabel() {
+    return resolveWorkshopSale().savingsLabel;
+  },
+};
 
 /** Copy dos CTAs com vendas fechadas */
 export const WORKSHOP_CLOSED_COPY = {
@@ -90,16 +152,16 @@ export const WORKSHOP_INFO = {
   title: 'WORKSHOP DESTRAVA LIGAÇÕES | MUNDO PÓDIUM',
   /** Nome curto do produto (site, SEO, e-mails) */
   productName: 'Workshop Destrava Ligações',
-  date: '12 de janeiro de 2027',
-  dateObj: new Date('2027-01-12T13:00:00-03:00'),
+  date: '2 de dezembro de 2026',
+  dateObj: new Date('2026-12-02T19:00:00-03:00'),
   /** Cabeçalho / hero (sem ano, capitalização do mês) */
-  dateDisplayLong: '12 de Janeiro',
-  dateDisplayShort: '12/01',
+  dateDisplayLong: '2 de Dezembro',
+  dateDisplayShort: '02/12',
   /** Texto completo para e-mails (com dia da semana) */
-  dateEmailLine: 'Terça-feira, 12 de janeiro de 2027',
-  time: '13:00 – 16:30',
+  dateEmailLine: 'Quarta-feira, 2 de dezembro de 2026',
+  time: '19:00 – 22:30',
   /** Início do módulo 1 (atalho para UI compacta) */
-  timeStartBadge: '13h',
+  timeStartBadge: '19h',
   timezone: 'America/Sao_Paulo',
   duration: '4 horas',
   format: 'Online • Ao vivo',
@@ -113,7 +175,7 @@ export const SHOW_UPGRADE_NOTE = false;
 
 export const WORKSHOP_OFFER = {
   sectionTitle: 'Garanta sua vaga.',
-  sectionSubtitle: 'Um ingresso: os dois encontros, a gravação, 60 dias na plataforma e o GRID.',
+  sectionSubtitle: 'Um ingresso: os dois encontros, a gravação e 30 dias de GRID.',
   decisionLine:
     'A Anatomia mostra como a ligação funciona. Só ligar destrava. O Módulo 1 te mostra o caminho. O Módulo 2 é onde você anda nele.',
   upgradeNote:
@@ -153,9 +215,9 @@ export const WORKSHOP_OFFER = {
     support: 'Pra quem já decidiu parar de adiar e ligar. Aqui ninguém liga sozinho.',
     cta: 'Quero destravar minhas ligações',
     includes: [
-      'Módulo 1 + Módulo 2 (Sala de Ligação, ligações reais)',
-      'Acesso à plataforma (Casa Mundo Pódium)',
-      'GRID',
+      'Módulo 1 + Módulo 2, ao vivo',
+      'Gravação dos dois encontros',
+      'GRID por 30 dias',
     ],
     excludes: [] as string[],
   },
@@ -186,14 +248,14 @@ export const WORKSHOP_WHATSAPP = {
 
 /** Segundo módulo (Sala de Ligação) — dia distinto do módulo 1 */
 export const WORKSHOP_MODULE_2_INFO = {
-  date: '14 de janeiro de 2027',
-  dateObj: new Date('2027-01-14T13:00:00-03:00'),
-  dateDisplayLong: '14 de Janeiro',
-  dateDisplayShort: '14/01',
-  dateEmailLine: 'Quinta-feira, 14 de janeiro de 2027',
-  time: '13:00 – 16:30',
+  date: '3 de dezembro de 2026',
+  dateObj: new Date('2026-12-03T19:00:00-03:00'),
+  dateDisplayLong: '3 de Dezembro',
+  dateDisplayShort: '03/12',
+  dateEmailLine: 'Quinta-feira, 3 de dezembro de 2026',
+  time: '19:00 – 22:30',
   /** Zero à esquerda: evita ler como “8h de duração” */
-  timeStartBadge: '13h',
+  timeStartBadge: '19h',
 } as const;
 
 /** Tarefa entre os dois encontros — não é um terceiro ao vivo */
@@ -207,7 +269,7 @@ export const WORKSHOP_PRACTICE_DAY = {
 } as const;
 
 /**
- * Duração do workshop. Os dois encontros começam às 13h.
+ * Duração do workshop. Os dois encontros começam às 19h.
  * Total: cerca de 7 horas ao vivo · 2 encontros de 3h30 em dias diferentes.
  */
 export const WORKSHOP_DURATION = {
@@ -236,16 +298,16 @@ export const WORKSHOP_PLATFORM_RULES = {
   includedAccessEndsDetail: '60 dias após a compra',
 
   /** Destaque de gravação: workshop + sala ficam na plataforma */
-  recordingsHighlight: `Workshop + Sala ficam gravados na Mundo Pódium durante o acesso incluso.`,
+  recordingsHighlight: 'Os dois encontros ficam gravados.',
 
   /** FAQ: acesso + prazo (fundido) */
-  faqHowPlatformWorks: `Acesso imediato à Mundo Pódium no Circle (módulos ao vivo, materiais e gravações). Incluso por 60 dias a partir da compra; depois, continuidade a partir de ${ALUMNI_MONTHLY_PRICE}/mês para participantes.`,
+  faqHowPlatformWorks: 'Os dois encontros ficam gravados. O ingresso não inclui acesso à plataforma Mundo Pódium.',
 
   /** @deprecated Prefer faqHowPlatformWorks — mantido por compatibilidade */
   faqHowLongAccess: `60 dias a partir da compra, com gravações na plataforma. Continuidade a partir de ${ALUMNI_MONTHLY_PRICE}/mês para participantes.`,
 
   /** Página obrigado — complemento ao bloco de acesso */
-  obrigadoPlatformAccessNote: `O acesso incluso no ingresso é de 60 dias a partir da compra. Para continuar na plataforma, há condição para participantes a partir de ${ALUMNI_MONTHLY_PRICE} por mês.`,
+  obrigadoPlatformAccessNote: 'O ingresso inclui a gravação dos dois encontros e 30 dias de GRID. Não inclui acesso à plataforma Mundo Pódium.',
 } as const;
 
 /** Copy da seção Plataforma Mundo Pódium (uma fonte → SSR e cliente sempre alinhados) */
@@ -367,7 +429,7 @@ export const WORKSHOP_GRID_BONUS = {
   stage2Detail:
     'Libera a auditoria digital, o telefone conferido no site e o Minuto de Ouro montado',
 
-  accessDays: 60,
+  accessDays: 30,
   planLevel: 'Piloto',
   leadsPerMonth: 500,
   marketAnchorPrice: 'R$ 590 por mês',
@@ -375,20 +437,20 @@ export const WORKSHOP_GRID_BONUS = {
   anchorMarket:
     'Ferramenta de prospecção equivalente no mercado brasileiro custa a partir de R$ 590 por mês, com venda por formulário e fidelidade de 12 meses.',
   anchorOfferLead: 'Quem entra nesta edição do Workshop recebe',
-  anchorOfferMid: '60 dias de GRID no nível Piloto — 500 leads por mês',
-  anchorOfferTail: 'junto com os 60 dias de Plataforma. Sem custo adicional. Sem fidelidade.',
+  anchorOfferMid: '30 dias de GRID no nível Piloto — 500 leads por mês',
+  anchorOfferTail: 'junto com o ingresso. Sem custo adicional. Sem fidelidade.',
 
   accessTitle: 'Como funciona o Acesso de Fundador',
   accessIntro: 'O GRID está em construção. Não vou te vender print de tela e promessa vaga.',
   accessFoundersLead: 'Quem entra na',
   accessFoundersTail: 'edição do Workshop entra na primeira turma de fundadores:',
-  accessDuration: '60 dias de acesso no nível Piloto, contados a partir da liberação.',
+  accessDuration: '30 dias de acesso no nível Piloto, contados a partir da liberação.',
   accessCloser: 'Fundador entra antes, paga zero e ajuda a decidir o que vem depois.',
 
   warningTitle: 'Uma coisa que precisa estar clara:',
   warningLead: 'o GRID monta o grid de largada. Ele não liga por você.',
   warningBody:
-    'Lista pronta não fecha contrato. Quem fecha é quem disca. O Workshop te dá o método, a Plataforma te dá a prática, o GRID tira o atrito do caminho.',
+    'Lista pronta não fecha contrato. Quem fecha é quem disca. O Workshop te dá o método e o GRID tira o atrito do caminho.',
   warningClose: 'A volta rápida é você que dá.',
 
   cta: `Quero minha vaga na ${WORKSHOP_SALES.edition}ª edição`,
@@ -397,7 +459,7 @@ export const WORKSHOP_GRID_BONUS = {
   afterWorkshopDetail: 'Lista, decisor e ordem de quem ligar primeiro',
 
   termosLine:
-    'Acesso de fundador ao GRID (lista de prospecção): 60 dias no nível Piloto a partir da liberação. Etapa 1 em 15 de setembro de 2026 (lista, decisor e filtro de contabilidade); etapa 2 em outubro de 2026 (auditoria digital, telefone conferido no site e Minuto de Ouro). O GRID monta a lista — não realiza ligações.',
+    'Acesso ao GRID (lista de prospecção): 30 dias no nível Piloto a partir da liberação. O GRID monta a lista — não realiza ligações.',
 
   faq: [
     {
@@ -418,10 +480,10 @@ export const WORKSHOP_GRID_BONUS = {
     {
       question: 'Preciso pagar alguma coisa a mais pelo GRID?',
       answer:
-        'Não. 60 dias no nível Piloto entram junto com o Workshop, sem custo adicional e sem fidelidade.',
+        'Não. 30 dias no nível Piloto entram junto com o Workshop, sem custo adicional e sem fidelidade.',
     },
     {
-      question: 'E depois dos 60 dias do GRID?',
+      question: 'E depois dos 30 dias do GRID?',
       answer:
         'Você decide se continua. Não tem cobrança automática surpresa e não tem contrato de 12 meses.',
     },

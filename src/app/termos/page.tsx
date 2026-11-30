@@ -5,9 +5,7 @@ import {
   WORKSHOP_GRID_BONUS,
   WORKSHOP_INFO,
   WORKSHOP_MODULE_2_INFO,
-  WORKSHOP_PLATFORM_RULES,
   WORKSHOP_PRICING,
-  WORKSHOP_PRACTICE_DAY,
   WORKSHOP_SALES,
 } from '@/lib/constants';
 
@@ -87,17 +85,12 @@ export default function TermosPage() {
                     Módulo 1 — Preparação e Fundação ({WORKSHOP_INFO.dateDisplayLong},{' '}
                     {WORKSHOP_INFO.time} BRT)
                   </li>
-                  <li>{WORKSHOP_PRACTICE_DAY.termosLine}</li>
                   <li>
                     Módulo 2 — Sala de Ligação ({WORKSHOP_MODULE_2_INFO.dateDisplayLong},{' '}
                     {WORKSHOP_MODULE_2_INFO.time} BRT)
                   </li>
                   <li>Construção da Anatomia da Ligação e prática supervisionada</li>
-                  <li>Gravações do Workshop e da Sala de Ligação na plataforma Mundo Pódium</li>
-                  <li>
-                    Acesso incluso à plataforma Mundo Pódium por{' '}
-                    {WORKSHOP_PLATFORM_RULES.includedAccessEndsDetail}
-                  </li>
+                  <li>Gravação dos dois encontros</li>
                   <li>Comunidade da turma (WhatsApp) e materiais do Método Pódium</li>
                   <li>{WORKSHOP_GRID_BONUS.termosLine}</li>
                 </ul>

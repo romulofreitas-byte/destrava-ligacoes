@@ -99,12 +99,12 @@ export function resolveOfertaCorretores(input: ResolverOfertaInput): OfertaCorre
   const promo = estado === 'promo';
   return {
     estado,
-    precoLabel: promo ? wdl.precoPromo : wdl.precoCheio,
-    precoCheio: promo ? wdl.precoCheio : null,
+    precoLabel: promo ? wdl.precoPromo : wdl.precoRegular,
+    precoCheio: wdl.precoCheio,
     amountBRL: promo ? 697 : 897,
     rotulo: promo
       ? 'Preço da aula, só hoje'
-      : 'Fecha quarta, às 18h30. O primeiro módulo começa às 19h.',
+      : 'Fecha quarta, às 13h. O primeiro módulo começa às 19h.',
     urgencia: [],
     contagemLegenda: promo ? 'Esse preço acaba em' : 'As inscrições fecham em',
     fimIso: promo ? wdl.fases.promoAteISO : wdl.fases.regularAteISO,
