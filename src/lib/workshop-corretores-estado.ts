@@ -1,4 +1,4 @@
-import { wdl } from '../config/workshop-corretores.ts';
+import { wdl } from '../config/workshop-corretores';
 
 export type EstadoCorretores = 'promo' | 'regular' | 'encerrada';
 
