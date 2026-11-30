@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getAulaBySlug, resolveAulaLinks } from '@/content/aulas';
 import { sendAulaConfirmationEmail } from '@/lib/aula-email';
+import { ARGUMENTOS_SLUG, RAMOS } from '@/components/argumentos-fim-de-ano/constants';
 import { persistAulaInscricao } from '@/lib/aula-persist';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 import { validateBrazilianWhatsApp, validateFullName } from '@/lib/phone';
@@ -21,6 +22,7 @@ const inscricaoSchema = z.object({
     errorMap: () => ({ message: 'Autorize o contato pelo WhatsApp.' }),
   }),
   website: z.string().optional(),
+  ramo: z.enum(RAMOS).optional(),
 });
 
 export async function POST(request: NextRequest) {
@@ -45,7 +47,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Dados inválidos.', fieldErrors }, { status: 400 });
   }
 
-  const { nome, whatsapp, email, slug, consentimento, website } = parsed.data;
+  const { nome, whatsapp, email, slug, consentimento, website, ramo } = parsed.data;
 
   if (website) {
     return NextResponse.json({
@@ -57,6 +59,13 @@ export async function POST(request: NextRequest) {
   const aula = getAulaBySlug(slug);
   if (!aula) {
     return NextResponse.json({ error: 'Aula não encontrada.', fieldErrors: { slug: 'Aula inválida.' } }, { status: 400 });
+  }
+
+  if (slug === ARGUMENTOS_SLUG && !ramo) {
+    return NextResponse.json(
+      { error: 'Escolha o ramo.', fieldErrors: { ramo: 'Escolha o ramo.' } },
+      { status: 400 }
+    );
   }
 
   const nameCheck = validateFullName(nome);
@@ -88,6 +97,7 @@ export async function POST(request: NextRequest) {
       whatsapp: phoneCheck.e164,
       email: trimmedEmail,
       consentimento,
+      ...(ramo ? { ramo } : {}),
     });
     inscricaoId = persisted.id;
   } catch (error) {

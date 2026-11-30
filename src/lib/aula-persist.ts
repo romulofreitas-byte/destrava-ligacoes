@@ -8,6 +8,7 @@ export type AulaInscricao = {
   whatsapp: string;
   email: string | null;
   consentimento: boolean;
+  ramo?: string;
 };
 
 export type PersistResult = {
@@ -39,6 +40,28 @@ async function persistWebhook(payload: AulaInscricao): Promise<PersistResult> {
   return { stored: true, destination: 'webhook' };
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+async function respostasComRamo(payload: AulaInscricao): Promise<Record<string, unknown> | undefined> {
+  if (!payload.ramo || !supabase) return undefined;
+
+  const { data, error } = await supabase
+    .from('inscricoes')
+    .select('respostas')
+    .eq('slug', payload.slug)
+    .eq('whatsapp', payload.whatsapp)
+    .maybeSingle();
+
+  if (error) {
+    console.error('[inscricao] Leitura de respostas falhou:', error.message);
+  }
+
+  const prev = isRecord(data?.respostas) ? data.respostas : {};
+  return { ...prev, ramo: payload.ramo };
+}
+
 async function persistSupabase(payload: AulaInscricao): Promise<PersistResult> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || process.env.SUPABASE_URL?.trim();
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
@@ -47,6 +70,7 @@ async function persistSupabase(payload: AulaInscricao): Promise<PersistResult> {
     return { stored: false, destination: 'supabase', error: 'Supabase ausente' };
   }
 
+  const respostas = await respostasComRamo(payload);
   const { data, error } = await supabase
     .from('inscricoes')
     .upsert(
@@ -56,6 +80,7 @@ async function persistSupabase(payload: AulaInscricao): Promise<PersistResult> {
         email: payload.email,
         whatsapp: payload.whatsapp,
         consentimento: payload.consentimento,
+        ...(respostas ? { respostas } : {}),
       },
       { onConflict: 'slug,whatsapp' }
     )

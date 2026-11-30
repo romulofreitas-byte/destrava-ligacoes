@@ -10,8 +10,13 @@ type PageProps = {
   params: { slug: string };
 };
 
+/** Página própria em /aula/argumentos-fim-de-ano. Não desenhar o template genérico. */
+const PAGINA_PROPRIA = new Set(['argumentos-fim-de-ano']);
+
 export function generateStaticParams() {
-  return getAulaSlugs().map((slug) => ({ slug }));
+  return getAulaSlugs()
+    .filter((slug) => !PAGINA_PROPRIA.has(slug))
+    .map((slug) => ({ slug }));
 }
 
 function oneLine(value: string): string {

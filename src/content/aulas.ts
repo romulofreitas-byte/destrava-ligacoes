@@ -505,9 +505,176 @@ const POR_QUE_O_CLIENTE_DESLIGA: Aula = {
   },
 };
 
+const ARGUMENTOS_FIM_DE_ANO: Aula = {
+  slug: 'argumentos-fim-de-ano',
+  titulo: 'Argumentos de fim de ano: o que falar nas ligações até 18/12',
+  tituloLinha1: 'Até 18/12 ainda dá pra fechar.',
+  tituloLinha2: 'Se você ligar.',
+  subtitulo: 'O que falar nas ligações de fim de ano.\nAula ao vivo, com ligação real e sem corte.',
+  ganchoMobile: 'Até 18/12 ainda dá pra fechar. Se você ligar.',
+  apoioMobile: 'Grátis. 1h30 no Meet. Sem gravação.',
+  paragrafosHero: [
+    'O que falar nas ligações de fim de ano. Aula ao vivo com o Rômulo Freitas, com ligação real e sem corte. Você sai com os ganchos prontos para usar amanhã cedo.',
+  ],
+  chips: [],
+  historiasTitulo: 'O que você leva da aula.',
+  historiasApoio: 'Gancho, estrutura e uma ligação de verdade.',
+  historiasVideos: [],
+  historias: [
+    {
+      nome: '',
+      resultado: 'Um gancho de fim de ano que é verdade.',
+      texto: 'Motivo real para ligar agora, não só para saber se ainda tem interesse.',
+    },
+    {
+      nome: '',
+      resultado: 'A estrutura da ligação.',
+      texto: 'Gancho, pergunta e próximo passo. Do alô ao horário marcado.',
+    },
+    {
+      nome: '',
+      resultado: 'Ligação ao vivo.',
+      texto: 'O Rômulo liga para um lead parado de verdade, na frente de todo mundo. Sem ator, sem roteiro, sem corte.',
+    },
+  ],
+  data: '2026-11-30T20:00:00-03:00',
+  duracaoMin: 90,
+  plataforma: 'Google Meet',
+  temGravacao: false,
+  status: 'aberta',
+  heroImage: '/romulo-mentor-destrava.jpg',
+  ogImage: '/romulo-mentor-destrava.jpg',
+  meetEnvKey: 'NEXT_PUBLIC_AULA_ARGUMENTOS_FIM_DE_ANO_MEET_URL',
+  linkMeet: 'https://meet.google.com/uby-pfuc-omf',
+  communityEnvKey: 'NEXT_PUBLIC_AULA_ARGUMENTOS_FIM_DE_ANO_WHATSAPP_URL',
+  linkComunidade: 'https://chat.whatsapp.com/F82ZRlJ0NSf9TQ7kz03nAj',
+  stickyBar: 'AO VIVO · GRÁTIS',
+  eyebrow: 'AULA GRATUITA AO VIVO · CORRETORES',
+  metaLine: 'Ao vivo no Meet. Sem gravação.',
+  ctaLabel: 'Garantir minha vaga na aula',
+  form: {
+    title: 'Garanta sua vaga',
+    nomeLabel: 'Nome e sobrenome',
+    whatsappLabel: 'WhatsApp com DDD',
+    emailLabel: 'E-mail',
+    consentLabel: 'Aceito receber o link e os avisos da aula por WhatsApp e e-mail.',
+    submitLabel: 'Garantir minha vaga na aula',
+    microcopy: '180+ lives no YouTube · 400+ horas de ligação real transmitida',
+    closedTitle: 'A aula já aconteceu.',
+    closedCta: 'Entrar no grupo do WhatsApp',
+    gratisPill: 'GRÁTIS',
+    countdownLabel: 'Começa em',
+  },
+  doresTitulo: 'Pra quem é.',
+  dores: [
+    {
+      titulo: 'É pra você',
+      texto: 'Corretor de plano de saúde ou de imóveis, e também de seguro ou consórcio, com lead parado na lista.',
+    },
+    {
+      titulo: 'Não é pra você',
+      texto: 'Quem quer fórmula pronta, promessa de resultado, ou não vai ligar.',
+    },
+  ],
+  doresFecho: 'O que eu ensino é ligação. O conteúdo técnico do seu ramo é seu. A aula junta os dois.',
+  entregasTitulo: 'O que você leva da aula.',
+  entregas: [
+    {
+      titulo: 'Um gancho de fim de ano que é verdade.',
+      texto: 'Motivo real para ligar agora, não só para saber se ainda tem interesse.',
+    },
+    {
+      titulo: 'A estrutura da ligação.',
+      texto: 'Gancho, pergunta e próximo passo. Do alô ao horário marcado.',
+    },
+    {
+      titulo: 'Ligação ao vivo.',
+      texto: 'O Rômulo liga para um lead parado de verdade, na frente de todo mundo. Sem ator, sem roteiro, sem corte.',
+    },
+  ],
+  paraQuemSecaoTitulo: 'Pra quem é',
+  paraQuemTitulo: 'É pra você',
+  paraQuem: [
+    'Corretor de plano de saúde ou de imóveis, e também de seguro ou consórcio, com lead parado na lista.',
+  ],
+  naoEhParaTitulo: 'Não é pra você',
+  naoEhPara: ['Quem quer fórmula pronta, promessa de resultado, ou não vai ligar.'],
+  faqTitulo: 'Perguntas rápidas',
+  host: {
+    titulo: 'Quem conduz',
+    nome: 'Rômulo Freitas',
+    cargo: 'Especialista em ligação',
+    foto: '/romulo-mentor-destrava.jpg',
+    destaque: 'Ligação ao vivo, com cliente real do outro lado. Sem ator e sem corte.',
+    paragrafos: [
+      'Mais de 12 anos em vendas B2B. Sete à frente da própria operação.',
+      '180+ lives e 400+ horas de ligação real no YouTube.',
+    ],
+    fatos: [
+      { valor: '12+', label: 'anos em vendas B2B' },
+      { valor: '180+', label: 'lives no YouTube' },
+      { valor: '400+', label: 'horas de ligação real no YouTube' },
+    ],
+  },
+  stats: [
+    { valor: '180+', label: 'lives no YouTube' },
+    { valor: '400+', label: 'horas de ligação real no YouTube' },
+  ],
+  depoimentoPrints: [],
+  faq: [
+    {
+      pergunta: 'É gratuita?',
+      resposta: 'Sim.',
+    },
+    {
+      pergunta: 'Vai ter gravação?',
+      resposta:
+        'Não. A aula é só ao vivo. Depois de se inscrever, o Meet chega no e-mail e na tela de confirmação. O grupo avisa se o horário mudar.',
+    },
+    {
+      pergunta: 'Serve pra quem vende plano de saúde e pra quem vende imóveis?',
+      resposta:
+        'Sim. A aula ensina a estrutura da ligação e como achar um gancho que seja verdadeiro no seu ramo. O conteúdo técnico do ramo é de quem vende.',
+    },
+    {
+      pergunta: 'Preciso estar com a lista aberta?',
+      resposta: 'Ajuda muito. Separe 5 leads parados e a gente trabalha em cima deles.',
+    },
+  ],
+  ctaFinal: {
+    titulo: 'A casa tá\naberta.',
+    subtitulo: 'Segunda, 20h. Grátis. Google Meet. Sem gravação.',
+    botao: 'Garantir minha vaga na aula',
+  },
+  footer: {
+    brand: 'Mundo Pódium',
+    razao: 'Mundo Pódium LTDA',
+    cnpj: '68.349.974/0001-19',
+    cidade: 'Belo Horizonte, MG',
+    instagramUrl: 'https://instagram.com/romulodebh',
+    youtubeUrl: 'https://www.youtube.com/@mundopodium',
+  },
+  obrigado: {
+    titulo: 'Inscrição confirmada.\nTe vejo na segunda, 20h.',
+    grupoMotivo: 'É nesse grupo que avisamos se o horário mudar e onde saem as próximas aulas.',
+    ctaComunidade: 'ENTRAR NO GRUPO DO WHATSAPP',
+    ctaAgenda: 'ADICIONAR NA AGENDA',
+    meetLabel: 'Link do Google Meet',
+    aviso: 'Não vai ter gravação. Se o horário mudar, o aviso chega no WhatsApp.',
+    emailLine: 'Mandamos um e-mail de confirmação com o horário, o Meet e o grupo no WhatsApp.',
+    copiar: 'Copiar',
+    copiado: 'Copiado',
+  },
+  email: {
+    subject: 'Sua vaga: Argumentos de fim de ano, segunda às 20h',
+    primeiroNome: true,
+  },
+};
+
 export const AULAS: Record<string, Aula> = {
   [LEAD_ANTIGO.slug]: LEAD_ANTIGO,
   [POR_QUE_O_CLIENTE_DESLIGA.slug]: POR_QUE_O_CLIENTE_DESLIGA,
+  [ARGUMENTOS_FIM_DE_ANO.slug]: ARGUMENTOS_FIM_DE_ANO,
 };
 
 export function getAulaSlugs(): string[] {

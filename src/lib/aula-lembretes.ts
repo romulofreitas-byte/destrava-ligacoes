@@ -3,7 +3,7 @@ import { aulaLembreteCutoff, aulaLembreteKindAt, type AulaLembreteKind } from '@
 import { sendAulaLembreteEmail } from '@/lib/aula-email';
 import { supabase } from '@/lib/supabase';
 
-const SLUG_LEMBRETES_DO_DIA = 'por-que-o-cliente-desliga';
+const SLUG_LEMBRETES_DO_DIA = 'argumentos-fim-de-ano';
 const LEMBRETES_SO_DESSA_AULA = new Set<AulaLembreteKind>(['meio-dia', 'trinta', 'inicio']);
 
 type InscricaoRow = {
