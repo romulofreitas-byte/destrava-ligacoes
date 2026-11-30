@@ -28,6 +28,7 @@ export function aulaLembreteSubject(aula: Aula, kind: AulaLembreteKind): string 
   if (kind === 'dia') return `Daqui a pouco, ${hora}: ${aula.tituloLinha1}`;
   if (kind === 'trinta') return `Faltam 30 minutos: ${aula.tituloLinha1}`;
   if (kind === 'inicio') return `Já começamos: ${aula.tituloLinha1}`;
+  if (kind === 'quinze') return `Faz 15 minutos: ${aula.tituloLinha1}`;
   return `Hoje, ${hora}: ${aula.tituloLinha1}`;
 }
 
@@ -55,6 +56,8 @@ export function getAulaConfirmationHtml(
             ? 'Faltam 30 minutos. Sem gravação. O link do Meet está aqui.'
             : kind === 'inicio'
               ? 'Já começamos. Entra no Google Meet agora.'
+              : kind === 'quinze'
+                ? 'A aula já começou faz 15 minutos. Entra no Google Meet agora.'
               : `Inscrição confirmada. Te vejo ${quando} no Google Meet.`;
   const preheader =
     kind === 'confirmacao' ? `${quando}. Grátis. Google Meet. Sem gravação.` : `${intro}`;

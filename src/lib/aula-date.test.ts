@@ -47,7 +47,9 @@ test('lembretes do dia: meio-dia, 18h, 19h30 e o começo', () => {
   assert.equal(aulaLembreteKindAt(NOVA, new Date('2026-11-05T19:29:00-03:00')), 'dia');
   assert.equal(aulaLembreteKindAt(NOVA, new Date('2026-11-05T19:30:00-03:00')), 'trinta');
   assert.equal(aulaLembreteKindAt(NOVA, new Date('2026-11-05T20:00:00-03:00')), 'inicio');
-  assert.equal(aulaLembreteKindAt(NOVA, new Date('2026-11-05T20:44:00-03:00')), 'inicio');
+  assert.equal(aulaLembreteKindAt(NOVA, new Date('2026-11-05T20:14:00-03:00')), 'inicio');
+  assert.equal(aulaLembreteKindAt(NOVA, new Date('2026-11-05T20:15:00-03:00')), 'quinze');
+  assert.equal(aulaLembreteKindAt(NOVA, new Date('2026-11-05T20:44:00-03:00')), 'quinze');
   assert.equal(aulaLembreteKindAt(NOVA, new Date('2026-11-05T20:45:00-03:00')), null);
   assert.ok(new Date('2026-11-05T11:00:00-03:00') < aulaLembreteCutoff(NOVA, 'meio-dia'));
   assert.ok(!(new Date('2026-11-05T12:00:00-03:00') < aulaLembreteCutoff(NOVA, 'meio-dia')));
@@ -57,6 +59,8 @@ test('lembretes do dia: meio-dia, 18h, 19h30 e o começo', () => {
   assert.ok(!(new Date('2026-11-05T19:30:00-03:00') < aulaLembreteCutoff(NOVA, 'trinta')));
   assert.ok(new Date('2026-11-05T19:59:00-03:00') < aulaLembreteCutoff(NOVA, 'inicio'));
   assert.ok(!(new Date('2026-11-05T20:00:00-03:00') < aulaLembreteCutoff(NOVA, 'inicio')));
+  assert.ok(new Date('2026-11-05T20:14:00-03:00') < aulaLembreteCutoff(NOVA, 'quinze'));
+  assert.ok(!(new Date('2026-11-05T20:15:00-03:00') < aulaLembreteCutoff(NOVA, 'quinze')));
 });
 
 test('já passou → Encerrada', () => {

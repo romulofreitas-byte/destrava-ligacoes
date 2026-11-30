@@ -21,6 +21,10 @@
       "schedule": "0 23 * * *"
     },
     {
+      "path": "/api/aula/lembretes",
+      "schedule": "15 23 * * *"
+    },
+    {
       "path": "/api/corretores/lembrete",
       "schedule": "0 15 9 11 *"
     },

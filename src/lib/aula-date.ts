@@ -65,9 +65,9 @@ function previousCivilYmd(ymd: string): string {
   return civilYmd(new Date(prev.getTime() - 24 * 60 * 60 * 1000));
 }
 
-export type AulaLembreteKind = 'vespera' | 'meio-dia' | 'dia' | 'trinta' | 'inicio';
+export type AulaLembreteKind = 'vespera' | 'meio-dia' | 'dia' | 'trinta' | 'inicio' | 'quinze';
 
-/** 10h da véspera, ou no dia: 12h, 18h, 19h30 e os primeiros 45 min depois do início. */
+/** 10h da véspera, ou no dia: 12h, 18h, 19h30, o começo e 15 min depois. */
 export function aulaLembreteKindAt(dataISO: string, now: Date = new Date()): AulaLembreteKind | null {
   const start = new Date(dataISO);
   if (Number.isNaN(start.getTime())) return null;
@@ -79,11 +79,13 @@ export function aulaLembreteKindAt(dataISO: string, now: Date = new Date()): Aul
   const meioDiaAt = new Date(`${classYmd}T12:00:00-03:00`);
   const diaAt = new Date(`${classYmd}T18:00:00-03:00`);
   const trintaAt = new Date(`${classYmd}T19:30:00-03:00`);
-  const inicioUntil = new Date(start.getTime() + 45 * 60 * 1000);
+  const quinzeAt = new Date(start.getTime() + 15 * 60 * 1000);
+  const depoisUntil = new Date(start.getTime() + 45 * 60 * 1000);
 
   if (nowYmd === dayBefore && now.getTime() >= vesperaAt.getTime()) return 'vespera';
   if (nowYmd !== classYmd) return null;
-  if (now.getTime() >= start.getTime() && now.getTime() < inicioUntil.getTime()) return 'inicio';
+  if (now.getTime() >= quinzeAt.getTime() && now.getTime() < depoisUntil.getTime()) return 'quinze';
+  if (now.getTime() >= start.getTime() && now.getTime() < quinzeAt.getTime()) return 'inicio';
   if (now.getTime() >= trintaAt.getTime() && now.getTime() < start.getTime()) return 'trinta';
   if (now.getTime() >= diaAt.getTime() && now.getTime() < trintaAt.getTime()) return 'dia';
   if (now.getTime() >= meioDiaAt.getTime() && now.getTime() < diaAt.getTime()) return 'meio-dia';
@@ -97,6 +99,7 @@ export function aulaLembreteCutoff(dataISO: string, kind: AulaLembreteKind): Dat
   if (kind === 'meio-dia') return new Date(`${classYmd}T12:00:00-03:00`);
   if (kind === 'dia') return new Date(`${classYmd}T18:00:00-03:00`);
   if (kind === 'trinta') return new Date(`${classYmd}T19:30:00-03:00`);
+  if (kind === 'quinze') return new Date(new Date(dataISO).getTime() + 15 * 60 * 1000);
   return new Date(dataISO);
 }
 

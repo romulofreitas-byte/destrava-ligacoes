@@ -4,7 +4,7 @@ import { sendAulaLembreteEmail } from '@/lib/aula-email';
 import { supabase } from '@/lib/supabase';
 
 const SLUG_LEMBRETES_DO_DIA = 'argumentos-fim-de-ano';
-const LEMBRETES_SO_DESSA_AULA = new Set<AulaLembreteKind>(['meio-dia', 'trinta', 'inicio']);
+const LEMBRETES_SO_DESSA_AULA = new Set<AulaLembreteKind>(['meio-dia', 'trinta', 'inicio', 'quinze']);
 
 type InscricaoRow = {
   id: string | number;
@@ -131,7 +131,7 @@ export async function sendAulaLembretes(now: Date = new Date()) {
   for (const aula of Object.values(AULAS)) {
     const kind = aulaLembreteKindAt(aula.data, now);
     if (!kind) continue;
-    if (kind !== 'inicio' && isAulaEncerrada(aula, now)) continue;
+    if (kind !== 'inicio' && kind !== 'quinze' && isAulaEncerrada(aula, now)) continue;
     if (LEMBRETES_SO_DESSA_AULA.has(kind) && aula.slug !== SLUG_LEMBRETES_DO_DIA) continue;
     results.push(await sendForAula(aula, kind, now));
   }
