@@ -1,13 +1,11 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import React from 'react';
 import type { OfertaCorretores } from '@/lib/workshop-corretores-estado';
 import { trackCustomEvent, trackInitiateCheckout } from '@/lib/metaPixel';
-import { CORRETORES_INSTAGRAM_URL } from '@/content/workshop-corretores';
 
 const CTA_CLASS =
-  'group relative w-full inline-flex items-center justify-center min-h-11 px-5 py-3.5 bg-gradient-to-r from-yellow-500 to-yellow-600 text-gray-900 font-black text-sm sm:text-base rounded-full hover:from-yellow-400 hover:to-yellow-500 transition-all duration-300 shadow-2xl hover:shadow-yellow-500/40 hover:scale-[1.02] button-shine-effect focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
+  'group relative w-full inline-flex items-center justify-center min-h-11 px-5 py-3.5 bg-[#F5B301] text-[#0B1E3F] font-black text-sm sm:text-base rounded-full hover:bg-[#ffc72c] transition-all duration-300 shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 
 const DISABLED_CLASS =
   'w-full inline-flex items-center justify-center px-5 py-3.5 bg-gray-700 text-gray-400 font-black text-sm sm:text-base rounded-full cursor-not-allowed';
@@ -30,6 +28,10 @@ export function registrarCliqueCorretores(oferta: OfertaCorretores) {
     value: oferta.amountBRL,
     currency: 'BRL',
   });
+  trackCustomEvent('click_checkout', {
+    fase: oferta.estado,
+    valor: oferta.amountBRL,
+  });
 }
 
 export function CorretoresCta({
@@ -42,12 +44,13 @@ export function CorretoresCta({
   if (oferta.estado === 'encerrada') {
     return (
       <a
-        href={CORRETORES_INSTAGRAM_URL}
+        href={oferta.whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="w-full inline-flex items-center justify-center px-5 py-3.5 border border-yellow-400/60 text-yellow-300 font-bold text-sm sm:text-base rounded-full hover:bg-yellow-400/10 transition-colors"
+        onClick={() => trackCustomEvent('click_whatsapp_encerrado', { fase: 'encerrada' })}
+        className="w-full inline-flex items-center justify-center min-h-11 px-5 py-3.5 bg-[#F5B301] text-[#0B1E3F] font-black text-sm sm:text-base rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
-        Avisos da próxima edição
+        Entrar na lista da próxima
       </a>
     );
   }
@@ -66,7 +69,7 @@ export function CorretoresCta({
       onClick={() => registrarCliqueCorretores(oferta)}
       className={CTA_CLASS}
     >
-      {rotulo ?? 'QUERO ENTRAR NO WORKSHOP'}
+      {rotulo ?? (oferta.precoLabel ? `Quero entrar · ${oferta.precoLabel}` : 'Quero entrar')}
     </a>
   );
 }
@@ -85,30 +88,16 @@ function partes(fimIso: string, now: number) {
 
 export function CorretoresContagem({
   oferta,
+  nowMs,
   compact = false,
 }: {
   oferta: OfertaCorretores;
+  nowMs: number;
   compact?: boolean;
 }) {
-  const router = useRouter();
-  const refreshed = useRef(false);
-  const [now, setNow] = useState<number | null>(null);
+  const now = nowMs;
 
-  useEffect(() => {
-    if (!oferta.fimIso) return;
-    setNow(Date.now());
-    const id = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(id);
-  }, [oferta.fimIso]);
-
-  useEffect(() => {
-    if (!oferta.fimIso || now == null || oferta.simulado || refreshed.current) return;
-    if (new Date(oferta.fimIso).getTime() - now > 0) return;
-    refreshed.current = true;
-    router.refresh();
-  }, [now, oferta.fimIso, oferta.simulado, router]);
-
-  if (!oferta.fimIso || !oferta.contagemLegenda || now == null) return null;
+  if (!oferta.fimIso || !oferta.contagemLegenda) return null;
 
   const left = partes(oferta.fimIso, now);
   if (left.expired && oferta.simulado) return null;
@@ -129,7 +118,7 @@ export function CorretoresContagem({
         {boxes.map((box) => (
           <div
             key={box.label}
-            className={`flex flex-col items-center rounded-lg border border-yellow-400/20 bg-gray-950/70 ${
+            className={`flex flex-col items-center rounded-lg border border-[#F5B301]/25 bg-[#071630] ${
               compact ? 'min-w-[2.35rem] px-1.5 py-1' : 'min-w-[3rem] px-2 py-2'
             }`}
           >
@@ -163,7 +152,17 @@ function PrecoAncorado({
 }) {
   return (
     <div>
-{oferta.rotulo ? <p className="mb-2 text-sm text-[#CDCDD2]">{oferta.rotulo}</p> : null}
+{oferta.rotulo ? (
+        <p
+          className={
+            oferta.estado === 'promo'
+              ? 'mb-2 inline-flex rounded-full bg-[#F5B301] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[#0B1E3F]'
+              : 'mb-2 text-sm text-[#CDCDD2]'
+          }
+        >
+          {oferta.rotulo}
+        </p>
+      ) : null}
       <p className="flex items-baseline gap-3">
         {oferta.precoCheio ? (
           <span className="text-base font-semibold tabular-nums text-[#969EAE] line-through">
@@ -182,7 +181,13 @@ function PrecoAncorado({
   );
 }
 
-export function CorretoresPrecoHero({ oferta }: { oferta: OfertaCorretores }) {
+export function CorretoresPrecoHero({
+  oferta,
+  nowMs,
+}: {
+  oferta: OfertaCorretores;
+  nowMs: number;
+}) {
   if (oferta.estado === 'encerrada') {
     return (
       <div className="mt-8 w-full max-w-sm">
@@ -201,11 +206,10 @@ export function CorretoresPrecoHero({ oferta }: { oferta: OfertaCorretores }) {
       </div>
       <CorretoresCta oferta={oferta} rotulo={rotulo} />
       <p className="mt-3 hidden text-xs leading-relaxed text-[#CDCDD2] sm:block">
-        {oferta.pixLinhas.join(' ')}{' '}
-        <span className="font-semibold text-yellow-400">Vagas limitadas.</span>
+        {oferta.pixLinhas.join(' ')}
       </p>
       <div className="mt-3 hidden sm:block">
-        <CorretoresContagem oferta={oferta} compact />
+        <CorretoresContagem oferta={oferta} nowMs={nowMs} compact />
       </div>
     </div>
   );
@@ -213,10 +217,12 @@ export function CorretoresPrecoHero({ oferta }: { oferta: OfertaCorretores }) {
 
 export function CorretoresPreco({
   oferta,
+  nowMs,
   mostrarUrgencia = false,
   destaque = false,
 }: {
   oferta: OfertaCorretores;
+  nowMs: number;
   mostrarUrgencia?: boolean;
   destaque?: boolean;
 }) {
@@ -224,8 +230,8 @@ export function CorretoresPreco({
     <div
       className={
         destaque
-          ? 'w-full max-w-sm rounded-3xl border-2 border-yellow-400/70 bg-gray-800/50 p-6 shadow-2xl shadow-yellow-400/10 backdrop-blur-xl'
-          : 'w-full max-w-sm rounded-2xl border border-gray-700/50 bg-gray-800/40 p-5 backdrop-blur-xl'
+          ? 'w-full max-w-sm rounded-3xl border-2 border-[#F5B301]/70 bg-[#142F5C] p-6 shadow-2xl'
+          : 'w-full max-w-sm rounded-2xl border border-white/10 bg-[#142F5C] p-5'
       }
     >
       {oferta.estado === 'encerrada' ? (
@@ -254,11 +260,8 @@ export function CorretoresPreco({
           ))}
         </div>
       )}
-      {mostrarUrgencia && oferta.estado !== 'encerrada' && (
-        <p className="mt-2 text-yellow-400/90 text-xs font-semibold">Vagas limitadas.</p>
-      )}
       <div className="mt-4">
-        <CorretoresContagem oferta={oferta} />
+        <CorretoresContagem oferta={oferta} nowMs={nowMs} />
       </div>
     </div>
   );

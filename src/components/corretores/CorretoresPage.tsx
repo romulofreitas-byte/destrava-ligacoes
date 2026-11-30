@@ -23,15 +23,18 @@ import { PlataformaMundoPodiumSection } from '@/components/sections/PlataformaMu
 import { TestimonialsVideoSection } from '@/components/sections/TestimonialsVideoSection';
 import { WorkshopFullTestimonialsSection } from '@/components/sections/WorkshopFullTestimonialsSection';
 import { WorkshopTestimonialBanner } from '@/components/sections/WorkshopTestimonialBanner';
-import { trackViewContent } from '@/lib/metaPixel';
-import type { OfertaCorretores } from '@/lib/workshop-corretores-estado';
+import { trackCustomEvent, trackViewContent } from '@/lib/metaPixel';
+import { wdl } from '@/config/workshop-corretores';
+import {
+  linhaDatasModulos,
+  resolveOfertaCorretores,
+} from '@/lib/workshop-corretores-estado';
 import {
   CORRETORES_AVISO_REGRAS,
   CORRETORES_DORES,
   CORRETORES_FAQ,
   CORRETORES_LEVA,
   CORRETORES_NAO_E,
-  CORRETORES_OFERTA_ITENS,
   CORRETORES_PARA_QUEM,
   CORRETORES_PROGRAMA,
 } from '@/content/workshop-corretores';
@@ -42,15 +45,40 @@ import { CorretoresBarraFixa } from '@/components/corretores/CorretoresBarraFixa
 
 const AUDIO_URL = process.env.NEXT_PUBLIC_WDL_AUDIO_URL?.trim() ?? '';
 
+function horaCurta(valor: string): string {
+  const [hora, minuto] = valor.split(':');
+  if (minuto === '00') return `${Number(hora)}h`;
+  return `${Number(hora)}h${minuto}`;
+}
+
+function diaDoModulo(diaISO: string): string {
+  const data = new Date(`${diaISO}T12:00:00-03:00`);
+  const semana = new Intl.DateTimeFormat('pt-BR', {
+    weekday: 'long',
+    timeZone: wdl.fuso,
+  })
+    .format(data)
+    .replace('-feira', '');
+  const [, mes, dia] = diaISO.split('-');
+  return `${semana.charAt(0).toUpperCase()}${semana.slice(1)}, ${dia}/${mes}`;
+}
+
+const ITENS_INCLUSOS = [
+  'Dois módulos ao vivo',
+  wdl.inclui.gravacao ? 'Gravação dos módulos' : '',
+  `Acesso à Plataforma Mundo Pódium por ${wdl.inclui.plataformaDias} dias`,
+  `Acesso ao GRID por ${wdl.inclui.gridDias} dias. Lista e qualificação de leads para ligar.`,
+].filter(Boolean);
+
 const LEVA_ICONES: LucideIcon[] = [PhoneCall, CalendarDays, MessageCircle, RotateCcw, Users];
 
 const FAIXA_AMARELA: { icon: LucideIcon; texto: string }[] = [
-  { icon: Video, texto: '2 encontros ao vivo' },
-  { icon: Phone, texto: 'Faça suas ligações' },
+  { icon: Video, texto: '2 módulos ao vivo' },
+  { icon: Phone, texto: 'Simulações na quinta' },
   { icon: MonitorPlay, texto: 'Gravação na plataforma' },
-  { icon: Users, texto: 'Saúde, seguros e consórcio' },
-  { icon: PhoneCall, texto: 'Treino com a sua lista' },
-  { icon: CalendarDays, texto: '90 dias na plataforma' },
+  { icon: Users, texto: 'Saúde, imóveis, seguros e consórcio' },
+  { icon: CalendarDays, texto: `${wdl.inclui.plataformaDias} dias na plataforma` },
+  { icon: PhoneCall, texto: `GRID por ${wdl.inclui.gridDias} dias` },
 ];
 
 const DORES_ICONES: LucideIcon[] = [MessageSquare, MessageCircle, Phone];
@@ -60,7 +88,7 @@ function CorretoresFaixaAmarela() {
 
   return (
     <div
-      className="overflow-hidden bg-yellow-400 py-4 [mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]"
+      className="overflow-hidden bg-[#F5B301] py-4 [mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]"
       aria-hidden
     >
       <style
@@ -84,8 +112,8 @@ function CorretoresFaixaAmarela() {
           const Icone = item.icon;
           return (
             <div key={`${item.texto}-${index}`} className="mx-8 inline-flex items-center">
-              <Icone className="mr-3 h-5 w-5 shrink-0 text-gray-900" />
-              <span className="whitespace-nowrap text-sm font-semibold text-gray-900">{item.texto}</span>
+              <Icone className="mr-3 h-5 w-5 shrink-0 text-[#0B1E3F]" />
+              <span className="whitespace-nowrap text-sm font-semibold text-[#0B1E3F]">{item.texto}</span>
             </div>
           );
         })}
@@ -104,9 +132,9 @@ function Fold({
   className?: string;
 }) {
   return (
-    <section id={id} className={`relative overflow-hidden py-16 md:py-20 bg-gray-900 ${className}`}>
+    <section id={id} className={`relative overflow-hidden py-16 md:py-20 bg-[#0B1E3F] ${className}`}>
       <div className="absolute inset-0 z-0 pointer-events-none">
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-900/95 to-gray-900/90" />
+        <div className="absolute inset-0 bg-[#0B1E3F]" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.02)_1px,transparent_1px)] bg-[size:50px_50px] [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]" />
         <div className="absolute top-16 right-8 h-72 w-72 rounded-full bg-yellow-400/10 blur-3xl animate-float" />
         <div
@@ -146,7 +174,7 @@ function CorretoresFaq() {
             return (
               <div
                 key={item.pergunta}
-                className="overflow-hidden rounded-2xl border border-gray-700/50 bg-gray-800/40 shadow-lg transition-all duration-300 hover:border-yellow-400/40 hover:shadow-yellow-400/10"
+                className="overflow-hidden rounded-2xl border border-white/10 bg-[#142F5C] shadow-lg"
               >
                 <button
                   type="button"
@@ -175,7 +203,7 @@ function CorretoresAudio() {
   if (!AUDIO_URL) return null;
 
   return (
-    <figure className="mt-6 rounded-2xl border border-gray-700/50 bg-gray-800/40 p-5">
+    <figure className="mt-6 rounded-2xl border border-white/10 bg-[#142F5C] p-5">
       <figcaption className="text-white font-semibold text-sm sm:text-base mb-3">
         Ouça 30 segundos de uma ligação real em que o cliente desliga.
       </figcaption>
@@ -185,72 +213,66 @@ function CorretoresAudio() {
 }
 
 function CorretoresPrograma() {
-  const [abertos, setAbertos] = useState<Record<number, boolean>>({});
-
   return (
     <Fold>
-      <div className="max-w-3xl mx-auto">
-        <h2 className="text-xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight mb-8">
-          Como funciona
+      <div className="mx-auto max-w-5xl">
+        <h2 className="mb-8 text-xl font-bold leading-tight text-white sm:text-3xl lg:text-4xl">
+          Como são as duas noites
         </h2>
-        <ol className="relative">
-          {CORRETORES_PROGRAMA.map((bloco, index) => {
-            const aberto = Boolean(abertos[index]);
-            const visiveis = aberto ? bloco.itens : bloco.itens.slice(0, 4);
-            const temMais = bloco.itens.length > 4;
-            const ultimo = index === CORRETORES_PROGRAMA.length - 1;
+        <div className="grid gap-6 md:grid-cols-2">
+          {wdl.modulos.map((modulo, index) => {
+            const texto = CORRETORES_PROGRAMA[index];
             return (
-              <li key={bloco.quando} className={`relative pl-10 ${ultimo ? '' : 'pb-6'}`}>
-                {ultimo ? null : (
-                  <span className="absolute bottom-0 left-[9px] top-6 w-0.5 bg-gradient-to-b from-yellow-400/70 to-yellow-400/20" aria-hidden />
-                )}
-                <span
-                  className="absolute left-0 top-6 h-5 w-5 rounded-full border-4 border-gray-900 bg-gradient-to-br from-yellow-400 to-yellow-500 shadow-lg"
-                  aria-hidden
-                />
-                <article className="rounded-2xl border border-gray-700/50 bg-gray-800/40 p-5 shadow-lg transition-all duration-500 hover:scale-[1.02] hover:border-yellow-400/70 hover:shadow-yellow-400/10">
-                  <h3 className="font-bold text-yellow-400">{bloco.quando}</h3>
-                  {bloco.destaque ? (
-                    <p className="mt-2 text-sm font-semibold leading-relaxed text-white">{bloco.destaque}</p>
-                  ) : null}
-                  <ul className="mt-3 space-y-2">
-                    {visiveis.map((item) => (
-                      <li key={item} className="text-sm leading-relaxed text-[#CDCDD2]">
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                  {temMais ? (
-                    <button
-                      type="button"
-                      className="mt-2 min-h-11 text-sm font-semibold text-yellow-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
-                      aria-expanded={aberto}
-                      onClick={() => setAbertos((atual) => ({ ...atual, [index]: !aberto }))}
-                    >
-                      {aberto ? 'Ver menos' : 'Ver tudo'}
-                    </button>
-                  ) : null}
-                </article>
-              </li>
+              <article key={modulo.n} className="rounded-2xl border border-white/10 bg-[#142F5C] p-6">
+                <p className="text-xs font-bold tracking-wide text-[#F5B301]">
+                  {diaDoModulo(modulo.diaISO)} · {horaCurta(modulo.inicio)} às {horaCurta(modulo.fim)}
+                </p>
+                <h3 className="mt-2 text-lg font-bold text-white">Módulo {modulo.n}</h3>
+                <ul className="mt-3 space-y-2">
+                  {texto?.itens.map((item) => (
+                    <li key={item} className="text-sm leading-relaxed text-[#CDCDD2]">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </article>
             );
           })}
-        </ol>
-        <p className="mt-8 inline-flex rounded-full border border-yellow-400/40 bg-yellow-400/10 px-4 py-2 text-sm font-semibold text-yellow-300">
-          Os encontros ficam gravados na plataforma.
-        </p>
-        <p className="mt-4 text-[#CDCDD2] text-sm leading-relaxed">
-          Com a turma cheia, nem todo mundo liga ao vivo. Quem avalia também treina, e todo mundo
-          liga na tarefa de quarta.
+        </div>
+        <p className="mt-6 text-sm leading-relaxed text-[#CDCDD2]">
+          As ligações reais você faz depois, no seu horário comercial, já com a estrutura pronta.
         </p>
       </div>
     </Fold>
   );
 }
 
-export function CorretoresPage({ oferta }: { oferta: OfertaCorretores }) {
+export function CorretoresPage({
+  serverNow,
+  estadoForcado,
+  permitirForcar,
+}: {
+  serverNow: string;
+  estadoForcado?: string;
+  permitirForcar: boolean;
+}) {
   const tracked = useRef(false);
-  const barraAtiva =
-    oferta.estado !== 'encerrada' && oferta.ctaEnabled && Boolean(oferta.precoLabel);
+  const [now, setNow] = useState(() => new Date(serverNow));
+  const oferta = resolveOfertaCorretores({
+    now,
+    estadoForcado,
+    permitirForcar,
+  });
+
+  useEffect(() => {
+    if (permitirForcar && estadoForcado) return;
+    const offset = new Date(serverNow).getTime() - Date.now();
+    const id = window.setInterval(() => setNow(new Date(Date.now() + offset)), 1000);
+    return () => window.clearInterval(id);
+  }, [serverNow, estadoForcado, permitirForcar]);
+
+  const barraAtiva = oferta.estado !== 'encerrada' && Boolean(oferta.precoLabel);
+  const datas = linhaDatasModulos();
 
   useEffect(() => {
     const send = () => {
@@ -259,6 +281,7 @@ export function CorretoresPage({ oferta }: { oferta: OfertaCorretores }) {
         contentId: 'workshop-corretores',
         wait: true,
       });
+      trackCustomEvent('view_wdl_corretores', { fase: oferta.estado });
       tracked.current = true;
     };
     send();
@@ -268,16 +291,16 @@ export function CorretoresPage({ oferta }: { oferta: OfertaCorretores }) {
     };
     window.addEventListener('cookieConsentChange', onConsent);
     return () => window.removeEventListener('cookieConsentChange', onConsent);
-  }, []);
+  }, [oferta.estado]);
 
   const subtituloFinal =
     oferta.estado === 'encerrada' || !oferta.precoLabel
       ? oferta.rotulo
-      : `${oferta.rotulo}. ${oferta.precoLabel}.`;
+      : `${oferta.rotulo.replace(/\.$/, '')}. ${oferta.precoLabel}.`;
 
   return (
-    <main className={`min-h-screen bg-gray-900 overflow-x-hidden ${barraAtiva ? 'pb-28 min-[769px]:pb-0' : ''}`}>
-      <section id="topo" className="relative flex flex-col overflow-hidden bg-gray-900 lg:min-h-[100svh]">
+    <main className={`min-h-screen bg-[#0B1E3F] overflow-x-hidden ${barraAtiva ? 'pb-28 min-[769px]:pb-0' : ''}`}>
+      <section id="topo" className="relative flex flex-col overflow-hidden bg-[#0B1E3F] lg:min-h-[100svh]">
         <div className="pointer-events-none absolute inset-0 z-0">
           <div className="absolute left-10 top-24 h-96 w-96 rounded-full bg-yellow-400/10 blur-3xl animate-float" />
           <div
@@ -290,7 +313,7 @@ export function CorretoresPage({ oferta }: { oferta: OfertaCorretores }) {
             <div className="flex min-w-0 items-center gap-2">
               <div className="relative h-6 w-6 shrink-0">
                 <ProtectedImage
-                  src="/logos-mundo-podium/simbolo_cor.png"
+                  src="/brand/simbolo_cor.png"
                   alt="Mundo Pódium"
                   width={28}
                   height={28}
@@ -301,13 +324,17 @@ export function CorretoresPage({ oferta }: { oferta: OfertaCorretores }) {
                 Workshop Destrava Ligações
               </span>
             </div>
-            <p
-              className="flex shrink-0 items-center gap-1.5 text-right text-[10px] font-bold tabular-nums text-white sm:text-sm"
-              style={{ fontFamily: 'var(--font-ubuntu), sans-serif' }}
-            >
+            <p className="flex shrink-0 items-center gap-1.5 text-right text-[10px] font-bold text-white sm:text-sm">
               <Calendar className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden />
-              <span className="hidden sm:inline">12 de Janeiro e 14 de Janeiro · 13h</span>
-              <span className="sm:hidden">12/01 e 14/01 · 13h</span>
+              <span>
+                {wdl.modulos
+                  .map((modulo) => {
+                    const [, mes, dia] = modulo.diaISO.split('-');
+                    return `${dia}/${mes}`;
+                  })
+                  .join(' e ')}{' '}
+                · {horaCurta(wdl.modulos[0].inicio)}
+              </span>
             </p>
           </div>
         </div>
@@ -315,11 +342,10 @@ export function CorretoresPage({ oferta }: { oferta: OfertaCorretores }) {
         <div className="container-custom relative z-10 flex flex-1 items-center py-4 lg:py-10">
           <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
             <div>
-              <div className="mb-5 hidden rounded-2xl border border-yellow-400/30 bg-gradient-to-r from-yellow-400/20 to-yellow-500/10 px-4 py-2 shadow-lg shadow-yellow-400/10 lg:inline-flex">
-                <span className="text-xs font-semibold leading-snug text-yellow-400">
-                  Corretores de plano de saúde, seguros e consórcio
-                </span>
-              </div>
+              <p className="mb-3 text-[11px] font-bold tracking-[0.14em] text-[#F5B301]">
+                WORKSHOP DESTRAVA LIGAÇÕES · CORRETORES
+              </p>
+              <p className="mb-4 max-w-xl text-sm font-semibold leading-snug text-white">{datas}</p>
               <h1 className="max-w-full text-[1.7rem] font-bold leading-[1.08] tracking-tight text-white sm:text-4xl xl:text-[2.5rem]">
                 <span className="block">Aprenda a ligar</span>
                 <span className="mt-1 block bg-gradient-to-r from-yellow-400 to-yellow-500 bg-clip-text text-transparent xl:whitespace-nowrap">
@@ -327,18 +353,18 @@ export function CorretoresPage({ oferta }: { oferta: OfertaCorretores }) {
                 </span>
               </h1>
               <p className="mt-4 hidden max-w-xl text-base font-normal leading-relaxed text-white sm:text-lg lg:block">
-                Para quem vende plano de saúde, seguros ou consórcio. Você sabe o produto. O que
-                trava é a ligação.
+                Para quem vende plano de saúde, imóveis, seguros ou consórcio. Você sabe o produto.
+                O que trava é a ligação.
               </p>
-              <CorretoresPrecoHero oferta={oferta} />
+              <CorretoresPrecoHero oferta={oferta} nowMs={now.getTime()} />
               <ul className="mt-4 grid grid-cols-3 gap-2 lg:hidden">
-                <li className="rounded-xl border border-gray-700/50 bg-gray-800/40 px-2 py-2 text-center text-[11px] font-semibold leading-tight text-white">
+                <li className="rounded-xl border border-white/10 bg-[#142F5C] px-2 py-2 text-center text-[11px] font-semibold leading-tight text-white">
                   2 encontros
                 </li>
-                <li className="rounded-xl border border-gray-700/50 bg-gray-800/40 px-2 py-2 text-center text-[11px] font-semibold leading-tight text-white">
+                <li className="rounded-xl border border-white/10 bg-[#142F5C] px-2 py-2 text-center text-[11px] font-semibold leading-tight text-white">
                   Faça suas ligações
                 </li>
-                <li className="rounded-xl border border-gray-700/50 bg-gray-800/40 px-2 py-2 text-center text-[11px] font-semibold leading-tight text-white">
+                <li className="rounded-xl border border-white/10 bg-[#142F5C] px-2 py-2 text-center text-[11px] font-semibold leading-tight text-white">
                   Gravação na plataforma
                 </li>
               </ul>
@@ -353,11 +379,11 @@ export function CorretoresPage({ oferta }: { oferta: OfertaCorretores }) {
 
       <Fold>
         <p className="mx-auto mb-8 max-w-xl text-center text-base leading-relaxed text-white lg:hidden">
-          Para quem vende plano de saúde, seguros ou consórcio. Você sabe o produto. O que trava é a
+          Para quem vende plano de saúde, imóveis, seguros ou consórcio. Você sabe o produto. O que trava é a
           ligação.
         </p>
         <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-gray-700/50 bg-gray-800/40 p-6 shadow-2xl backdrop-blur-xl transition-all duration-500 hover:border-yellow-400/50 hover:shadow-yellow-400/20 sm:p-8">
+          <div className="rounded-2xl border border-white/10 bg-[#142F5C] p-6 shadow-2xl backdrop-blur-xl transition-all duration-500 hover:border-yellow-400/50 hover:shadow-yellow-400/20 sm:p-8">
             <h2 className="mb-5 text-xl font-bold text-white sm:text-2xl">É pra você</h2>
             <ul className="space-y-2">
               {CORRETORES_PARA_QUEM.map((item) => (
@@ -371,7 +397,7 @@ export function CorretoresPage({ oferta }: { oferta: OfertaCorretores }) {
               ))}
             </ul>
           </div>
-          <div className="rounded-2xl border border-gray-700/50 bg-gray-800/40 p-6 shadow-2xl backdrop-blur-xl transition-all duration-500 hover:border-yellow-400/50 hover:shadow-yellow-400/20 sm:p-8">
+          <div className="rounded-2xl border border-white/10 bg-[#142F5C] p-6 shadow-2xl backdrop-blur-xl transition-all duration-500 hover:border-yellow-400/50 hover:shadow-yellow-400/20 sm:p-8">
             <h2 className="mb-5 text-xl font-bold text-white sm:text-2xl">Não perde tempo</h2>
             <ul className="space-y-2">
               {CORRETORES_NAO_E.map((item) => (
@@ -399,7 +425,7 @@ export function CorretoresPage({ oferta }: { oferta: OfertaCorretores }) {
               return (
                 <article
                   key={dor.fala}
-                  className="rounded-2xl border border-gray-700/50 bg-gray-800/40 p-5 shadow-lg transition-all duration-500 hover:border-yellow-400/50 hover:shadow-yellow-400/15"
+                  className="rounded-2xl border border-white/10 bg-[#142F5C] p-5 shadow-lg transition-all duration-500 hover:border-yellow-400/50 hover:shadow-yellow-400/15"
                 >
                   <h3 className="mb-2 flex items-center gap-3 text-lg font-bold text-yellow-400">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-yellow-400/15">
@@ -428,7 +454,7 @@ export function CorretoresPage({ oferta }: { oferta: OfertaCorretores }) {
               return (
                 <li
                   key={item.titulo}
-                  className="rounded-2xl border border-gray-700/50 bg-gray-800/40 p-5 shadow-lg transition-all duration-500 hover:border-yellow-400/50 hover:shadow-yellow-400/15"
+                  className="rounded-2xl border border-white/10 bg-[#142F5C] p-5 shadow-lg transition-all duration-500 hover:border-yellow-400/50 hover:shadow-yellow-400/15"
                 >
                   <p className="flex items-start gap-3 text-white font-semibold text-sm sm:text-base">
                     <Icone className="w-4 h-4 text-yellow-400 mt-0.5 shrink-0" aria-hidden />
@@ -462,27 +488,22 @@ export function CorretoresPage({ oferta }: { oferta: OfertaCorretores }) {
         <div className="max-w-3xl mx-auto grid lg:grid-cols-[minmax(0,1fr)_22rem] gap-8 items-start">
           <div>
             <h2 className="text-xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight mb-6">
-              Entre na edição de 12 e 14 de janeiro.
+              O que está incluso
             </h2>
             <ul className="space-y-3">
-              {CORRETORES_OFERTA_ITENS.map((item) => (
-                <li
-                  key={item.texto}
-                  className={`flex gap-3 text-sm leading-relaxed ${
-                    item.destaque ? 'text-white font-semibold' : 'text-[#CDCDD2]'
-                  }`}
-                >
-                  <Check className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
-                  <span>{item.texto}</span>
+              {ITENS_INCLUSOS.map((texto) => (
+                <li key={texto} className="flex gap-3 text-sm leading-relaxed text-[#CDCDD2]">
+                  <Check className="w-4 h-4 text-[#F5B301] mt-0.5 shrink-0" />
+                  <span>{texto}</span>
                 </li>
               ))}
             </ul>
           </div>
-          <CorretoresPreco oferta={oferta} mostrarUrgencia destaque />
+          <CorretoresPreco oferta={oferta} nowMs={now.getTime()} destaque />
         </div>
       </Fold>
 
-      <CorretoresGarantia />
+      {wdl.garantia ? <CorretoresGarantia /> : null}
       <CorretoresFaq />
 
       <Fold>

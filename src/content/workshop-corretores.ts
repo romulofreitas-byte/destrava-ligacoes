@@ -3,7 +3,7 @@
 export const CORRETORES_OG = {
   title: 'Workshop Destrava Ligações · Corretores',
   description:
-    'Terça 12/01 e quinta 14/01, 13h, ao vivo, 3h30 por encontro. Para corretores de saúde, seguros e consórcio.',
+    'Quarta 02/12 e quinta 03/12, 19h às 22h, ao vivo, com gravação. Para corretores de plano de saúde, imóveis, seguros e consórcio.',
   image: '/og/workshop-corretores.png',
   imageAlt: 'Workshop ao vivo para corretores. Aprenda a ligar para quem não te conhece.',
 };
@@ -19,10 +19,10 @@ export const CORRETORES_AVISO_REGRAS =
   'Inclui o que pode e o que não pode na ligação: aviso de gravação, listas de bloqueio e, no consórcio, nada de promessa de contemplação.';
 
 export const CORRETORES_PARA_QUEM = [
-  'Vende saúde, seguros ou consórcio por telefone e WhatsApp.',
-  'Tem carteira, renovações ou uma lista de empresas e pessoas para ligar.',
-  'Quer ligar para empresa (PME), para quem tem CNPJ ou para pessoa física.',
-  'Topa ligar de verdade e ouvir como a sua ligação soa.',
+  'Corretor de plano de saúde, de imóveis, de seguro ou de consórcio.',
+  'Quer ter o que dizer e treinar a ligação antes de 18/12.',
+  'Tem carteira, renovações ou uma lista de pessoas para ligar.',
+  'Topa treinar a ligação e ouvir como ela soa.',
 ];
 
 export const CORRETORES_NAO_E = [
@@ -81,34 +81,15 @@ export const CORRETORES_PROGRAMA: {
   itens: string[];
 }[] = [
   {
-    quando: 'Terça, 12/01 · 13h',
+    quando: 'Módulo 1',
     itens: [
-      'Abertura e as dores da turma',
-      'Mentalidade enxuta: meta, ansiedade, a regra dos 5 minutos',
-      'Estudo de mercado da sua vertical, rodado com IA, com fonte conferida',
-      'A Anatomia da Ligação: abertura e gancho montados com o seu estudo',
-      'Treino da abertura em trios',
-      'Tarefa de quarta: 5 ligações reais com a sua lista',
+      'Conceitual.',
+      'A estrutura da ligação do começo ao fim e como montar o argumento.',
     ],
   },
   {
-    quando: 'Quarta, 13/01 · horário comercial',
-    destaque:
-      '5 ligações reais, com a sua lista. Você publica o resultado dentro do evento, na plataforma.',
-    itens: [
-      'Você faz as 5 ligações da sua lista e anota as objeções. As ligações são transcritas e avaliadas.',
-    ],
-  },
-  {
-    quando: 'Quinta, 14/01 · 13h',
-    itens: [
-      'Revisão e banco de objeções da turma',
-      'Simulação com cliente difícil',
-      'A ligação de retorno e a mensagem em bloco',
-      'Ligação ao vivo com feedback na hora',
-      'Reescrita da abertura de cada um',
-      'Plano de 30 dias',
-    ],
+    quando: 'Módulo 2',
+    itens: ['Simulações.', 'Você treina a ligação com feedback.'],
   },
 ];
 
@@ -149,78 +130,33 @@ export const CORRETORES_TRILHAS = [
   },
 ];
 
-export const CORRETORES_OFERTA_ITENS: { texto: string; destaque?: boolean }[] = [
-  { texto: 'Dois encontros ao vivo (12 e 14/01)' },
-  { texto: 'Manual de destravamento' },
-  { texto: 'Prompts prontos' },
-  { texto: 'Planilha de metas' },
-  { texto: 'Treino em trios e ligação ao vivo com feedback' },
-  { texto: 'Avaliação das 5 ligações da tarefa de quarta' },
-  { texto: 'Gravação dos encontros na plataforma', destaque: true },
-  {
-    texto: 'Acesso à plataforma exclusiva do Mundo Pódium por 90 dias, com a Sala de Ligação',
-    destaque: true,
-  },
-];
+export const CORRETORES_OFERTA_ITENS: { texto: string; destaque?: boolean }[] = [];
 
 export const CORRETORES_FAQ = [
   {
-    pergunta: 'Quando e onde é?',
-    resposta:
-      'Terça, 12/01, e quinta, 14/01, a partir das 13h, ao vivo, com cerca de 3h30 por encontro, dentro da plataforma exclusiva do Mundo Pódium. O acesso chega por e-mail e no grupo da turma no WhatsApp.',
+    pergunta: 'Tem gravação?',
+    resposta: 'Sim, dos dois módulos. Fica na plataforma.',
   },
   {
-    pergunta: 'Serve para saúde, seguros e consórcio?',
+    pergunta: 'Vou ligar para clientes durante o workshop?',
     resposta:
-      'Sim. A ordem da ligação é a mesma. Muda a linguagem de cada um, e você trabalha com a sua vertical.',
+      'Não. O módulo 2 é de simulações. As ligações reais você faz depois, no seu horário comercial.',
   },
   {
-    pergunta: 'Preciso ter experiência com ligação?',
-    resposta:
-      'Não. Quem tem medo de ligar sai com a abertura pronta e a primeira rodada de ligações feita.',
+    pergunta: 'Preciso de experiência?',
+    resposta: 'Não.',
   },
   {
-    pergunta: 'Vou ter que ligar ao vivo?',
-    resposta:
-      'Nos encontros, uma parte da turma liga ao vivo e os outros avaliam, e todo mundo treina em trio. Na quarta você liga para a sua própria lista.',
+    pergunta: 'E se eu não puder estar ao vivo nos dois dias?',
+    resposta: 'A gravação fica disponível. O treino em simulação é ao vivo.',
   },
   {
-    pergunta: 'O que é a tarefa de quarta?',
-    resposta:
-      'Cinco ligações reais, em horário comercial, para a sua lista ou carteira. As ligações são transcritas e avaliadas.',
-  },
-  {
-    pergunta: 'Posso ligar para a minha carteira?',
-    resposta:
-      'Sim, e recomendamos. Renovação e consórcio para quem já tem seguro são boas primeiras ligações.',
-  },
-  {
-    pergunta: 'Preciso ter lista pronta?',
-    resposta:
-      'Não precisa estar pronta. Traga o que tiver: carteira, cotações paradas, empresas que você queria ligar.',
+    pergunta: 'Até quando posso entrar?',
+    resposta: 'Até quarta, 02/12, às 18h30.',
   },
   {
     pergunta: 'Como pago?',
-    resposta: 'Pix ou cartão, pelo checkout seguro. A confirmação do Pix e do cartão é imediata.',
-  },
-  {
-    pergunta: 'Tem garantia?',
-    resposta:
-      'Sim. Se você participar dos dois encontros e fizer as simulações e as ligações, pode pedir a devolução. O prazo é o do vídeo da garantia.',
-  },
-  {
-    pergunta: 'Vai ter gravação?',
-    resposta: 'Sim. Os encontros ficam gravados na plataforma.',
-  },
-  {
-    pergunta: 'E depois dos dois encontros?',
-    resposta:
-      'Você fica com acesso à plataforma exclusiva do Mundo Pódium por 90 dias e continua ligando com a turma na Sala de Ligação.',
-  },
-  {
-    pergunta: 'Até quando posso me inscrever?',
-    resposta:
-      'O ingresso desta edição é R$ 897. As inscrições abrem quando o link de pagamento estiver no ar.',
+    resposta: 'Pix, boleto ou cartão, pelo link do Asaas.',
   },
 ];
 

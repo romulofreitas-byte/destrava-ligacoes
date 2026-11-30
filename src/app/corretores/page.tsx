@@ -2,7 +2,6 @@ import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { CORRETORES_OG } from '@/content/workshop-corretores';
 import { CorretoresPage } from '@/components/corretores/CorretoresPage';
-import { resolveOfertaCorretores } from '@/lib/workshop-corretores-estado';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,15 +38,13 @@ export default function CorretoresRoute({
 }: {
   searchParams?: { estado?: string };
 }) {
-  const oferta = resolveOfertaCorretores({
-    now: new Date(),
-    estadoForcado: searchParams?.estado,
-    permitirForcar: process.env.NODE_ENV !== 'production',
-  });
-
   return (
     <Suspense fallback={null}>
-      <CorretoresPage oferta={oferta} />
+      <CorretoresPage
+        serverNow={new Date().toISOString()}
+        estadoForcado={searchParams?.estado}
+        permitirForcar={process.env.NODE_ENV !== 'production'}
+      />
     </Suspense>
   );
 }

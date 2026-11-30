@@ -1,23 +1,15 @@
 const DIAS = [
   {
-    quando: 'Terça, 12/01',
-    hora: '13h',
-    titulo: 'Primeiro encontro',
-    detalhe:
-      'Ao vivo, dentro da plataforma do Mundo Pódium. Antes das 13h, confirma a sua presença em Eventos futuros.',
+    quando: 'Quarta, 02/12',
+    hora: '19h às 22h',
+    titulo: 'Módulo 1',
+    detalhe: 'Ao vivo. A estrutura da ligação e o argumento. Confirma em Eventos futuros, na plataforma.',
   },
   {
-    quando: 'Quarta, 13/01',
-    hora: 'Horário comercial',
-    titulo: '5 ligações reais',
-    detalhe: 'Neste dia não tem encontro às 13h. As ligações acontecem no horário comercial.',
-  },
-  {
-    quando: 'Quinta, 14/01',
-    hora: '13h',
-    titulo: 'Segundo encontro',
-    detalhe:
-      'Ao vivo, de novo na plataforma. Confirma a presença em Eventos futuros, no mesmo lugar do primeiro encontro.',
+    quando: 'Quinta, 03/12',
+    hora: '19h às 22h',
+    titulo: 'Módulo 2',
+    detalhe: 'Ao vivo, de simulações. Confirma no mesmo lugar do primeiro módulo.',
   },
 ];
 
@@ -40,14 +32,14 @@ export function CorretoresObrigadoAgenda() {
             <p className="mt-2 text-white font-bold text-lg">Confirma os dois encontros</p>
             <p className="mt-2 text-gray-300 text-sm sm:text-base leading-relaxed">
               Dentro da plataforma, olhe à direita. O menu se chama Eventos futuros. Lá estão a
-              terça, 12/01, e a quinta, 14/01, às 13h. Confirma a participação nos dois.
+              quarta, 02/12, e a quinta, 03/12, das 19h às 22h. Confirma a participação nos dois.
             </p>
           </li>
         </ol>
       </section>
 
       <section>
-        <h2 className="text-white text-lg font-bold">Os três dias</h2>
+        <h2 className="text-white text-lg font-bold">As duas noites</h2>
         <ol className="mt-4 grid gap-3">
           {DIAS.map((dia) => (
             <li

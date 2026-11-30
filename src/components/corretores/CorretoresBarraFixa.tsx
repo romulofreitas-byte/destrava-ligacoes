@@ -44,7 +44,7 @@ export function CorretoresBarraFixa({ oferta }: { oferta: OfertaCorretores }) {
       <a
         href={oferta.checkoutUrl}
         onClick={() => registrarCliqueCorretores(oferta)}
-        className="w-full min-h-11 inline-flex items-center justify-center px-5 py-3 bg-gradient-to-r from-yellow-500 to-yellow-600 text-gray-900 font-black text-sm rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="w-full min-h-11 inline-flex items-center justify-center px-5 py-3 bg-[#F5B301] text-[#0B1E3F] font-black text-sm rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         Quero entrar · {oferta.precoLabel}
       </a>

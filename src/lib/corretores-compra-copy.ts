@@ -128,8 +128,8 @@ export function htmlConfirmacao(nome: string): string {
   <tr><td style="color:#fbbf24;font-size:13px;font-weight:700;letter-spacing:0.08em;">WORKSHOP DESTRAVA LIGAÇÕES</td></tr>
   <tr><td style="color:#ffffff;font-size:28px;font-weight:800;padding-top:12px;">Sua vaga está confirmada.</td></tr>
   <tr><td style="color:#e5e7eb;font-size:16px;line-height:1.6;padding-top:16px;">Olá, ${safe}. A compra foi concluída. O acesso à plataforma do Mundo Pódium chega por e-mail, no Circle.</td></tr>
-  <tr><td style="color:#e5e7eb;font-size:16px;line-height:1.6;padding-top:12px;">Lá, à direita, em Eventos futuros, estão os dois encontros: segunda, 09/11, e quarta, 11/11, às 13h. Confirma a participação nos dois.</td></tr>
-  <tr><td style="color:#e5e7eb;font-size:16px;line-height:1.6;padding-top:12px;">Na terça, 10/11, em horário comercial, são as 5 ligações reais.</td></tr>
+  <tr><td style="color:#e5e7eb;font-size:16px;line-height:1.6;padding-top:12px;">Lá, à direita, em Eventos futuros, estão os dois módulos: quarta, 02/12, e quinta, 03/12, das 19h às 22h. Confirma a participação nos dois.</td></tr>
+  <tr><td style="color:#e5e7eb;font-size:16px;line-height:1.6;padding-top:12px;">O módulo 2 é de simulações. As ligações reais você faz depois, no seu horário comercial.</td></tr>
   <tr><td style="color:#e5e7eb;font-size:16px;line-height:1.6;padding-top:12px;">Entra no grupo da turma. É por lá que a gente comunica os movimentos das aulas: avisos, dúvidas e o que vai acontecer no workshop.</td></tr>
   <tr><td style="padding-top:24px;">${button(CORRETORES_WHATSAPP_URL, 'Entrar no grupo da turma')}</td></tr>
   <tr><td style="padding-top:12px;">${button(CORRETORES_PLATAFORMA_URL, 'Abrir a plataforma')}</td></tr>

@@ -6,7 +6,7 @@ import { CORRETORES_INSTAGRAM_URL } from '@/content/workshop-corretores';
 
 export function CorretoresFooter() {
   return (
-    <footer className="bg-gray-900 border-t border-yellow-400/20">
+    <footer className="bg-[#071630] border-t border-[#F5B301]/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="flex justify-center pb-8">
           <a
@@ -16,7 +16,7 @@ export function CorretoresFooter() {
             className="relative flex h-8 w-[140px] items-center sm:h-9 sm:w-[160px]"
           >
             <ProtectedImage
-              src="/logos-mundo-podium/logo_horizontal_claro.png"
+              src="/brand/logo_horizontal_mono_branco.png"
               alt="Mundo Pódium"
               width={160}
               height={36}
