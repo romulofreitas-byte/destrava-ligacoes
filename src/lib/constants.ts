@@ -31,10 +31,10 @@ export const WORKSHOP_SUCCESS_PATH = '/workshop-destrava-ligacoes/obrigado';
 export const WORKSHOP_SUCCESS_URL = `${WORKSHOP_PUBLIC_SITE_URL}${WORKSHOP_SUCCESS_PATH}?status=PAID&source=asaas`;
 /** Retorno do checkout Anatomia. Colar no link Asaas desse degrau, com autoRedirect. */
 export const WORKSHOP_ENTENDER_SUCCESS_URL = `${WORKSHOP_PUBLIC_SITE_URL}${WORKSHOP_SUCCESS_PATH}?status=PAID&source=asaas&tier=entender`;
-/** R$ 697 até 30/11 23h59. Depois, R$ 897 até 02/12 17h. */
+/** R$ 697 até 30/11 23h59. Depois, R$ 897 até 02/12 18h40. */
 export const WORKSHOP_SALE_PHASES = {
   promoEndsAt: '2026-11-30T23:59:59-03:00',
-  salesEndsAt: '2026-12-02T17:00:00-03:00',
+  salesEndsAt: '2026-12-02T18:40:00-03:00',
   anchor: 'R$ 1.497,00',
   promo: {
     label: 'R$ 697,00',
@@ -53,7 +53,7 @@ export const WORKSHOP_SALE_PHASES = {
     checkoutUrl: 'https://www.asaas.com/000/c/naohn656sa5ymlpk',
     savingsLabel: 'Economia de R$ 600',
     badge: 'Última edição de 2026',
-    deadlineLabel: 'Vendas até 17h de hoje, 02/12',
+    deadlineLabel: 'Vendas até 18h40 de hoje, 02/12',
     countdownCaption: 'Vendas encerram em',
   },
 } as const;
