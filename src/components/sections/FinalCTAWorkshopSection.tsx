@@ -2,7 +2,13 @@
 
 import React, { useEffect, useRef } from 'react';
 import { Zap, Video, Mail, MessageCircle, Calendar, Check, X } from 'lucide-react';
-import { markCheckoutTier, trackCTAClick, trackInitiateCheckout, trackViewContent } from '@/lib/metaPixel';
+import {
+  markCheckoutTier,
+  trackCTAClick,
+  trackCustomEvent,
+  trackInitiateCheckout,
+  trackViewContent,
+} from '@/lib/metaPixel';
 import { useModalContext } from '@/contexts/ModalContext';
 import {
   WORKSHOP_INFO,
@@ -16,7 +22,22 @@ import { WorkshopCountdown } from '@/components/ui/WorkshopCountdown';
 import { useWorkshopSale } from '@/lib/useWorkshopSalesOpen';
 import { BlackFridayPill } from '@/components/ui/BlackFridayPill';
 
-type OfferTier = typeof WORKSHOP_OFFER.entender | typeof WORKSHOP_OFFER.destravar;
+const PAYMENT_OPTIONS = [
+  {
+    id: 'checkout_cartao',
+    title: 'Cartão de crédito',
+    highlight: 'Parcele em até 5x',
+    button: 'Pagar com cartão',
+    href: 'https://www.asaas.com/000/c/naohn656sa5ymlpk',
+  },
+  {
+    id: 'checkout_boleto_pix',
+    title: 'Boleto ou Pix',
+    highlight: 'R$ 897,00 à vista',
+    button: 'Pagar com boleto ou Pix',
+    href: 'https://www.asaas.com/000/c/7wtdu67gp5eqswyu',
+  },
+] as const;
 
 function FeatureList({
   items,
@@ -71,34 +92,32 @@ export const FinalCTAWorkshopSection: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
-  const handleTierClick = (tier: OfferTier) => {
-    if (salesOpen) {
-      markCheckoutTier(tier.id);
-      trackInitiateCheckout(sale.amountBRL, 'BRL', {
-        contentId: tier.contentId,
-        contentName: tier.contentName,
-      });
-    }
-    trackCTAClick(
-      salesOpen ? `Oferta ${tier.name}` : `Oferta ${tier.name} - vendas fechadas`,
-      `oferta-${tier.id}`
-    );
+  const handlePaymentClick = (eventName: (typeof PAYMENT_OPTIONS)[number]['id']) => {
+    markCheckoutTier(destravar.id);
+    trackInitiateCheckout(sale.amountBRL, 'BRL', {
+      contentId: destravar.contentId,
+      contentName: destravar.contentName,
+    });
+    trackCustomEvent(eventName, {
+      content_id: destravar.contentId,
+      value: sale.amountBRL,
+      currency: 'BRL',
+    });
+    trackCTAClick(eventName, eventName);
     setCtaButtonClicked(true);
   };
 
-  const ctaClass = (dominant: boolean) =>
-    dominant
-      ? 'group relative w-full inline-flex items-center justify-center min-h-12 px-6 py-4 bg-gradient-to-r from-yellow-500 to-yellow-600 text-gray-900 font-black text-base sm:text-lg rounded-full hover:from-yellow-400 hover:to-yellow-500 transition-all duration-300 shadow-2xl hover:shadow-yellow-500/40 hover:scale-[1.02] button-shine-effect'
-      : 'group relative w-full inline-flex items-center justify-center min-h-12 px-6 py-4 border-2 border-gray-500 text-white font-bold text-base rounded-full hover:border-yellow-400/70 hover:text-yellow-300 transition-all duration-300';
+  const ctaClass =
+    'group relative w-full inline-flex items-center justify-center min-h-12 px-4 py-3 bg-gradient-to-r from-yellow-500 to-yellow-600 text-gray-900 font-black text-sm sm:text-base text-center leading-tight rounded-full hover:from-yellow-400 hover:to-yellow-500 transition-all duration-300 shadow-2xl hover:shadow-yellow-500/40 hover:scale-[1.02] button-shine-effect focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300';
 
-  const renderCta = (tier: OfferTier, dominant: boolean) => {
+  const renderPaymentOptions = () => {
     if (!salesOpen) {
       return (
         <button
           type="button"
           disabled
           aria-disabled="true"
-          className={`${ctaClass(dominant)} cursor-not-allowed opacity-80 hover:scale-100`}
+          className={`${ctaClass} cursor-not-allowed opacity-80 hover:scale-100`}
         >
           {WORKSHOP_CLOSED_COPY.finalCta}
         </button>
@@ -106,15 +125,26 @@ export const FinalCTAWorkshopSection: React.FC = () => {
     }
 
     return (
-      <a
-        href={sale.checkoutUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={() => handleTierClick(tier)}
-        className={ctaClass(dominant)}
-      >
-        {tier.cta}
-      </a>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {PAYMENT_OPTIONS.map((option) => (
+          <div
+            key={option.id}
+            className="flex flex-col rounded-2xl border border-gray-600/50 bg-gray-900/40 p-4"
+          >
+            <h4 className="text-white font-bold text-base">{option.title}</h4>
+            <p className="text-yellow-400 text-sm font-semibold mt-1 mb-4">{option.highlight}</p>
+            <a
+              href={option.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => handlePaymentClick(option.id)}
+              className={`${ctaClass} mt-auto`}
+            >
+              {option.button}
+            </a>
+          </div>
+        ))}
+      </div>
     );
   };
 
@@ -182,7 +212,7 @@ export const FinalCTAWorkshopSection: React.FC = () => {
                 <Video className="w-5 h-5 text-gray-300 flex-shrink-0" />
                 <span className="text-gray-300 font-semibold text-sm">Gravação dos encontros</span>
               </div>
-              {renderCta(destravar, true)}
+              {renderPaymentOptions()}
               <div className="mt-6 text-left rounded-2xl border border-gray-600/50 bg-gray-900/40 p-5">
                 <h4 className="text-white font-bold text-base mb-3">O que acontece depois que você compra o Destravar</h4>
                 <ul className="space-y-3">
@@ -219,20 +249,6 @@ export const FinalCTAWorkshopSection: React.FC = () => {
             </article>
           </div>
 
-          <div className="mt-8 text-center">
-            <p className="text-gray-400 text-xs mb-3">Formas de pagamento:</p>
-            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-              <div className="inline-flex items-center px-3 py-1.5 bg-green-500/10 border border-green-500/30 rounded-lg">
-                <span className="text-green-400 font-semibold text-xs">Pix</span>
-              </div>
-              <div className="inline-flex items-center px-3 py-1.5 bg-yellow-500/10 border border-yellow-500/30 rounded-lg">
-                <span className="text-yellow-400 font-semibold text-xs">Boleto</span>
-              </div>
-              <div className="inline-flex items-center px-3 py-1.5 bg-gray-700/50 border border-gray-500/40 rounded-lg">
-                <span className="text-gray-300 font-semibold text-xs">Cartão de Crédito</span>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
