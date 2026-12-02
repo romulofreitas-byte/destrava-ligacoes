@@ -89,7 +89,9 @@ export const HeroSectionWorkshop: React.FC = () => {
           >
             <BlackFridayPill />
             {sale.deadlineLabel ? (
-              <p className="text-gray-400 text-[10px] sm:text-xs">{sale.deadlineLabel}</p>
+              <p className="text-yellow-300 text-sm sm:text-base font-black uppercase tracking-wide">
+                {sale.deadlineLabel}
+              </p>
             ) : null}
           </div>
         ) : null}
@@ -182,6 +184,14 @@ export const HeroSectionWorkshop: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {salesOpen && sale.deadlineLabel ? (
+        <div className="relative z-20 border-b border-yellow-300 bg-yellow-400 text-gray-900">
+          <p className="px-4 py-2.5 text-center text-sm sm:text-lg font-black uppercase tracking-wide">
+            {sale.deadlineLabel}
+          </p>
+        </div>
+      ) : null}
 
       {/* Mobile — coluna única centralizada */}
       <div className="lg:hidden relative flex flex-col px-4 pt-8 pb-28">
